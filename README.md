@@ -35,7 +35,7 @@ Import https://github.com/seanzx9/se-core into this project by following the "Ag
 
 **Agent instructions:**
 1. Reuse a local `se-core` folder if present; otherwise clone it to a temp directory (never inside the target project) and delete the temp clone after syncing.
-2. Run `adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(This also adds `.se-core/` to `.git/info/exclude` so it won't be committed accidentally. If scripts cannot run, copy `core/` into `.se-core/`, add `.se-core/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
+2. Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(This also adds `.se-core/` to `.git/info/exclude` so it won't be committed accidentally. If scripts cannot run, copy `core/` into `.se-core/`, add `.se-core/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
 3. If `AGENTS.md` already exists, prepend this line at the top without removing existing rules:
    ```markdown
    Before taking any action, read and follow `.se-core/CORE.md` (if missing, STOP and tell the user).
@@ -51,7 +51,7 @@ Import https://github.com/seanzx9/se-core into this project by following the "Ag
 2. **Deploy into your project** from inside `se-core` (**Copy mode** works everywhere—open, closed, sandboxed, Docker, and WSL):
    ```powershell
    # Windows (PowerShell)
-   .\adapters\sync.ps1 -TargetDir "C:\path\to\your-project" -Mode copy -InitAgentsMd
+   powershell -ExecutionPolicy Bypass -File .\adapters\sync.ps1 -TargetDir "C:\path\to\your-project" -Mode copy -InitAgentsMd
    ```
    ```bash
    # macOS / Linux / WSL (Bash)
@@ -77,7 +77,7 @@ Update `.se-core/` in this project from https://github.com/seanzx9/se-core by fo
 **Agent instructions:**
 1. Record the current `source_commit` from `.se-core/.sync-meta` if present.
 2. If `.se-core/` is a symlink or junction (link mode), run `git pull` inside the linked `se-core` repo and stop.
-3. Otherwise (copy mode), use the provided or existing local `se-core` folder (running `git pull` if it is a Git checkout), or clone the latest `se-core` to a temp directory (never inside the target project). Run `adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy` or `adapters/sync.sh --target "<project-root>" --mode copy`, then delete any temp clone. *(If scripts cannot run, replace `.se-core/` with the latest `core/` folder.)*
+3. Otherwise (copy mode), use the provided or existing local `se-core` folder (running `git pull` if it is a Git checkout), or clone the latest `se-core` to a temp directory (never inside the target project). Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy` or `adapters/sync.sh --target "<project-root>" --mode copy`, then delete any temp clone. *(If scripts cannot run, replace `.se-core/` with the latest `core/` folder.)*
 4. Verify `.se-core/CORE.md` and `.se-core/gates/*.md` exist, leave `AGENTS.md` untouched, report the old vs. new `source_commit` (if available), and do not commit unless asked.
 
 <details>
