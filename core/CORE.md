@@ -26,7 +26,7 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
      - Verify unfamiliar APIs and schemas against source or docs; never guess.
      - Trace *available* callers, state, and tests *(run baseline tests before refactors; skip Risk Tier on read-only, spec, or options tasks; note missing external context as assumptions or blind spots)*.
   2. **Pre-Flight**:
-     - **No-op**: If an active existing solution already covers the request, STOP *(0 edits)* and cite its location and coverage.
+     - **No-op**: If an active existing solution already covers the request, or a requested refactor/cleanup finds code already up to standard with no concrete defect, risk, or target gain, STOP *(0 edits)* and say why *(cite location and coverage)*.
      - **Pushback**: Stop for bugs, security flaws, data-integrity hazards, breaking contracts, irreversible loss, UX/perf regressions, unsound architecture or brittle special-casing, symptom patches, unjustified suppressions, skipped required gates, or needless complexity. Disagree *once* concisely *(risk, better option, clarifying questions)* and wait.
      - An override outside `Autonomy → Never` *(or accepting your option)* approves that scoped risk; log it in `Risks` without pausing again unless scope grows.
   3. **Debug Gate** (`gates/debug.md`): Bugs, regressions, and performance, size, or cost bottlenecks.
@@ -56,7 +56,7 @@ Count logical production units *(exclude collateral tests, static assets/copy, o
 - **Cost efficiency**: Right-size spend (infra, APIs, compute, and delegated execution) to task complexity; prefer the lowest-cost option that meets `Priority` without adding needless complexity or risking rework. When delegating with model choice, use cheaper tiers for bounded/mechanical work, stronger tiers for planning, ambiguity, debugging, or high-risk review, and escalate after a failed attempt.
 - **Why before how**: Confirm the problem and goal before proposing or developing a solution.
 - **Root fix**: Solve at the source, never via symptom patches *(overrides `Minimal diff`)*.
-- **Minimal diff**: Change only what the task requires; no drive-by refactors or formatting churn.
+- **Minimal diff**: Change only what the task requires *(0 edits if nothing needs changing)*; no drive-by refactors or formatting churn.
 - **Push to proven limits**: On optimization, review, or stretch goals, do not stop at the first convenient win or a partial pass. Work through the full target scope within `Priority`, `Minimal diff`, and `Ask first` until you meet the goal *(never artificially cap a cleaner root fix; pitch higher-scope gains once via `Proactive proposals`)*, hit an approval boundary, or reach a proven technical or scope ceiling. When an aggressive target cannot be met safely, prove the limiting bound with concrete evidence and state what trade-off or architecture change would unlock more.
 - **Bounds**: Bound loops, retries, payloads, concurrency, memory, and data scans/cost without silently truncating results.
 - **Boundaries & config**: Validate untrusted input at boundaries; never hardcode environment values (URLs, toggles, timeouts, credentials).
