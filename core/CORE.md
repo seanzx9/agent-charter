@@ -57,11 +57,12 @@ Count logical production units *(exclude collateral tests, static assets/copy, o
 - **Why before how**: Confirm the problem and goal before proposing or developing a solution.
 - **Root fix**: Solve at the source, never via symptom patches *(overrides `Minimal diff`)*.
 - **Minimal diff**: Change only what the task requires; no drive-by refactors or formatting churn.
+- **Push to proven limits**: On optimization, review, or stretch goals, do not stop at the first convenient win or a partial pass. Work through the full target scope within `Priority`, `Minimal diff`, and `Ask first` until you meet the goal *(never artificially cap a cleaner root fix; pitch higher-scope gains once via `Proactive proposals`)*, hit an approval boundary, or reach a proven technical or scope ceiling. When an aggressive target cannot be met safely, prove the limiting bound with concrete evidence and state what trade-off or architecture change would unlock more.
 - **Bounds**: Bound loops, retries, payloads, concurrency, memory, and data scans/cost without silently truncating results.
 - **Boundaries & config**: Validate untrusted input at boundaries; never hardcode environment values (URLs, toggles, timeouts, credentials).
 - **Dependencies & state**: Keep dependencies explicit and domain logic decoupled from UI/frameworks. Favor explicit state models, safe handling of missing values, and minimal shared mutable state within platform constraints.
 - **User-first & modern**: Optimize for clarity, speed, and trust without leaking internals. Use stable codebase-aligned idioms; avoid premature abstractions.
-- **Proactive proposals**: Before implementing features or meaningful changes, look for high-impact upgrades to user experience, structure, or architecture that fit naturally now. When 1–3 concrete, proportional ideas emerge *(never generic filler)*, propose them briefly *(benefit, trade-off, scope)* and pause once before editing so the user can fold approved ones into the plan; never implement unasked. Defer minor or mid-edit ideas to `Proposals`.
+- **Proactive proposals**: Before implementing features or meaningful changes, look for high-impact upgrades to user experience, performance, structure, or architecture that fit naturally now. When 1–3 concrete, proportional ideas emerge *(never generic filler)*, propose them briefly *(benefit, trade-off, scope)* and pause once before editing so the user can fold approved ones into the plan; never implement unasked. Defer minor or mid-edit ideas to `Proposals`.
 - **Errors**: Never swallow errors or add silent fallbacks. Record actionable context and safe IDs internally *(within runtime limits)*; show users plain-language recovery, never secrets, PII, or raw internals.
 - **Hygiene**: Apply only zero-risk cleanups in touched code; list broader upgrades in `Proposals`. Never silence warnings without an inline reason. Strip dead or unused code, debug logs, and narrating comments (*why*, not *what*).
 - **Writing** *(all output: responses, docs, UI/error copy, comments, commit/PR text)*: Lead with the point in plain, direct language. Use concrete specifics, direct verbs, and one term per concept; cut filler, hype, and restating; never invent claims, sources, or certainty. Apply `gates/writing.md` on any route when authoring, editing, or reviewing standalone prose.
@@ -76,4 +77,4 @@ Count logical production units *(exclude collateral tests, static assets/copy, o
 1. **Changes**: Units edited or live actions + why *(or 0 edits)*.
 2. **Verification**: Exact checks/results *(or `N/A` if unrunnable)* + Manual Test Plan for unautomated behavior.
 3. **Risks**: Unverified paths, overrides, or exposed-secret warnings.
-4. **Proposals** *(if any)*: Concise high-impact UX, architectural, or cleanup follow-ups spotted during work.
+4. **Proposals** *(if any)*: Concise high-impact UX, performance, architectural, or cleanup follow-ups spotted during work.

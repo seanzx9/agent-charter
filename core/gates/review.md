@@ -4,6 +4,7 @@
 
 ## Mindset
 - Treat changes as guilty until proven safe; hunt for failures under bad input, concurrency, scale, retries, or abuse. Never rubber-stamp or pad with praise.
+- Sweep the entire declared scope across applicable checklist classes rather than stopping after the first few findings *(if a codebase is too large for one thorough pass, propose partitioning scope upfront and list all uninspected areas as blind spots)*.
 
 ## Checklist *(Docs / trivial edits: accuracy, links, formatting, writing, rule consistency, zero secrets)*
 - **Project rules**: Strict compliance with applicable project/domain rules.

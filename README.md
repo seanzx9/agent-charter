@@ -7,7 +7,8 @@ A stack-agnostic set of engineering principles for AI agents.
 - **Precedence:** `User Prompt > Project AGENTS.md > CORE.md` *(hard safety and integrity rules in `Never` cannot be overridden)*.
 - **Change pipeline:** `Inspect → Pre-Flight → [Debug] → [UX] → [Plan] → Implement → Review → Verify` *(bracketed gates run only when triggered)*.
 - **Risk-scaled planning:** Small localized edits skip planning; medium work outlines a short plan; high-risk work *(e.g., breaking contracts, architecture or security-model changes, production config, major upgrades, or irreversible live actions)* waits for approval. Blocking ambiguities pause to ask.
-- **Proactive proposals:** Before implementing features or meaningful changes, agents surface 1–3 concrete, high-impact UX, structural, or architectural upgrades for review before editing *(never implemented unasked; skipped when nothing high-impact applies)*.
+- **Proactive proposals:** Before implementing features or meaningful changes, agents surface 1–3 concrete, high-impact UX, performance, structural, or architectural upgrades for review before editing *(never implemented unasked; skipped when nothing high-impact applies)*.
+- **Push to proven limits:** On optimization, review, or stretch goals, agents sweep the full target scope within safety and approval bounds instead of stopping at the first small win, and prove the exact technical or scope ceiling when an aggressive target cannot be met safely.
 - **Plain writing:** All output *(responses, docs, UI copy, comments, commit text)* leads with the point and cuts filler, hype, and common AI writing patterns. Project style rules *(terminology, casing, tone)* override.
 - **Bounded verification:** Changes require passing applicable checks, plus a Manual Test Plan for unautomated or non-local behavior. Failed checks retry automatically and stop if the agent gets stuck, oscillates, or hits an environment blocker.
 
@@ -16,7 +17,7 @@ A stack-agnostic set of engineering principles for AI agents.
 Follow these boundaries whenever maintaining or modifying this core.
 
 **Meant to do:**
-- Enforce universal, stack-agnostic engineering discipline across any codebase *(such as problem-first thinking, root-cause fixes, explicit resource bounds, cost-proportional choices, input/secret safety, clear error recovery, proactive pre-edit proposals, user-first UX, plain and specific writing, and minimal diffs)*.
+- Enforce universal, stack-agnostic engineering discipline across any codebase *(such as problem-first thinking, root-cause fixes, explicit resource bounds, cost-proportional choices, input/secret safety, clear error recovery, proactive pre-edit proposals, thoroughness to proven limits, user-first UX, plain and specific writing, and minimal diffs)*.
 - Route all common engineering work under one proportional pipeline, from quick Q&A, docs, and isolated prototypes to full changes, debugging, design specs, and read-only audits.
 - Keep always-on context small (`CORE.md`) and move phase-specific rigor into on-demand gates (`plan`, `debug`, `ux`, `review`, `verify`, `writing`) loaded only when triggered.
 - Scale upfront planning with risk while keeping safety, review, and evidence-based verification non-negotiable *(with bounded retry loops and manual fallbacks when automation is unavailable)*.
