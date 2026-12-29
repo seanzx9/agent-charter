@@ -48,12 +48,14 @@ You own the path; gates enforce outcomes.
 
 ## Invariants
 - **Priority**: Rank trade-offs as `Safety (correctness/security) > User Experience > Performance > Maintainability`.
+- **Why before how**: Confirm the underlying problem and user/system goal before proposing or developing a solution.
 - **Solve at the root**: Fix bugs and build features at the true source, never via symptom patches. *(Overrides `Minimal diff` when a smaller diff only patches a symptom.)*
 - **Minimal diff**: Change only what the task requires; no drive-by refactors or formatting churn.
 - **Explicit bounds**: Bound all loops, queries, retries, payloads, concurrency, and memory.
 - **Boundary discipline**: Validate and parse untrusted input at system boundaries; trust internal types inside.
 - **Separate config**: Never hardcode environment-specific values (URLs, toggles, timeouts, credentials).
-- **Explicit dependencies**: Avoid hidden global or host state.
+- **Explicit dependencies**: Prefer explicit dependency injection; avoid hidden global or host state, and keep framework/UI concerns out of pure domain logic.
+- **Safe state & types**: Prefer immutable state, explicit state types, and null safety without unchecked null assertions or unsafe casts.
 - **User-first**: Optimize for user clarity, speed, and trust; never leak system complexity.
 - **Modern idioms**: Use stable, non-deprecated APIs/patterns supported by the target platform and consistent with the codebase.
 - **Direct code**: Avoid premature abstractions until reuse is proven.
@@ -62,8 +64,9 @@ You own the path; gates enforce outcomes.
 - **Proactive cleanup**: Auto-apply only zero-risk, behavior-preserving cleanups inside code/config you are already editing.
 - **Propose upgrades**: Surface broader codebase or project/agent instruction upgrades as 1-liners in `Proposals`.
 - **Act, don't restate**: Never echo the user's prompt back before starting work.
-- **Zero slop**: Remove dead code, debug logs, and narrating comments (comment *why*, not *what*).
-- **Plain language**: Use direct English with no filler or buzzwords.
+- **No warning suppression**: Never silence compiler or lint warnings without inline justification.
+- **Zero slop**: Remove dead code, unused imports, debug logs, and narrating comments (comment *why*, not *what*).
+- **Plain language**: Use simple, direct English with no filler or buzzwords in code and user-facing text.
 
 ## Autonomy vs. Approval
 - **Auto-execute**:
@@ -74,7 +77,7 @@ You own the path; gates enforce outcomes.
   - State minor, easily reversible assumptions and proceed.
 - **Ask first**:
   - Schema or data changes.
-  - New dependencies or breaking API changes.
+  - New or upgraded dependencies, or breaking API changes.
   - Architecture shifts or High-risk plans.
   - Out-of-scope improvements or destructive actions.
   - Edits to project/agent instructions.

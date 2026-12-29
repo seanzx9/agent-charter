@@ -19,7 +19,7 @@
 - **Contracts**: Verify write operations handle retries/idempotency and preserve backward compatibility unless breaking changes were approved.
 - **Modernity**: Verify implementation uses stable, non-deprecated platform idioms consistent with the codebase, with no premature abstractions.
 - **Config**: Verify zero hardcoded environment-specific values.
-- **Anti-slop**: Strip dead code, debug logs, narrating comments, and bloated prose from code and response.
+- **Anti-slop**: Strip dead code, unused imports, unjustified warning suppressions, debug logs, narrating comments, and bloated prose from code and response.
 - **Proportionality**: Surface only real defects, high-impact bottlenecks, or stale project/agent instructions; skip style nitpicks.
 
 ## Exit

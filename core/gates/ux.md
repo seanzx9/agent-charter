@@ -17,7 +17,7 @@
 - Tuck secondary actions behind progressive disclosure.
 - Reuse existing design tokens and native/shared components before custom styles.
 - Handle all 4 states: **populated**, **loading**, **empty** (with next action), and **error** (plain language + recovery).
-- Enforce readable contrast, semantic labels, keyboard/focus order, responsive overflow, and comfortable touch/click targets.
+- Enforce readable contrast, semantic structure and screen-reader labels, keyboard/focus order, responsive overflow, and comfortable touch/click targets.
 - Follow native platform conventions; avoid blocking popups for routine feedback, dense input walls, or unlabeled icons.
 - For wireframes and mockups, prioritize layout zones, information hierarchy, and interaction flows over visual polish.
 - Present wireframes in a scannable structure (e.g., ASCII layout, component hierarchy, or annotated flow) that is easy to iterate on.

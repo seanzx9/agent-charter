@@ -3,8 +3,9 @@
 - **Blocked until**: Every code/config change has passing automated checks OR a Manual Test Plan.
 
 ## Rules
-- Run affected automated checks (build/compile, tests, linters, typechecks) first.
-- Assert observable user/caller behavior, not internal implementation wiring.
+- Run affected automated checks (build/compile, tests, linters, typechecks) first; expand to broader suites when shared APIs change.
+- Assert observable user/caller behavior across normal, empty, boundary, and error cases—never internal implementation wiring.
+- Prefer lightweight fakes over heavy mocks, and keep tests deterministic (never use arbitrary sleeps or delays).
 - Confirm the bug reproduction from `gates/debug.md` now passes; for performance fixes, report before/after measurements.
 - If a check fails due to your edits, loop `debug → implement → review → verify` (`3 → 6 → 7 → 8`) until green.
 - If a check fails due to environment, toolchain, permissions, or flaky external infra (not your edits), STOP editing code, report the exact blocker, and provide a Manual Test Plan if checks cannot run.

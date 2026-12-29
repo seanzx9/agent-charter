@@ -60,7 +60,7 @@ This adds a read-only `.s-protocol/` folder to your project and creates a starte
   Before taking any action, read and follow `.s-protocol/CORE.md` (if missing, STOP and tell the user).
   ```
 - **Just created `AGENTS.md`?** Fill in your stack, build/test/lint commands, and project-specific rules.
-- **Using Claude Code or Gemini CLI?** Create a 1-line `CLAUDE.md` or `GEMINI.md` in your project root:
+- **Using a tool that reads another root file (such as `CLAUDE.md` or `GEMINI.md`)?** Create a 1-line file in your project root:
   ```markdown
   Follow `AGENTS.md` in this repository root.
   ```
@@ -73,7 +73,7 @@ You can also tell your AI agent: *"Import `https://github.com/seanzx9/s-protocol
 1. Reuse a local `s-protocol` folder if present; otherwise clone it to a temp directory (never inside the target project) and delete the temp clone after syncing.
 2. Run `adapters/sync.ps1` (`-Mode copy -InitAgentsMd`) or `adapters/sync.sh` (`--mode copy --init-agents-md`) targeting the project root.
 3. If `AGENTS.md` already exists, prepend the Step 3 bootstrap line without removing existing rules. If newly created, fill in stack, build, test, and lint commands from the project's config files.
-4. If `CLAUDE.md` or `GEMINI.md` already exists, prepend `Follow AGENTS.md in this repository root.` without overwriting existing content.
+4. If another tool-specific root instruction file (such as `CLAUDE.md` or `GEMINI.md`) already exists, prepend `Follow AGENTS.md in this repository root.` without overwriting existing content.
 5. Verify `.s-protocol/CORE.md` and `.s-protocol/gates/*.md` exist. Do not edit `.s-protocol/`, change `.gitignore`, or commit unless asked.
 
 ## Updating
