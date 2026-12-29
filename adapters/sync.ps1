@@ -26,12 +26,12 @@ $ResolvedTarget = [IO.Path]::GetFullPath((Resolve-Path -LiteralPath $TargetDir).
 $RepoPrefix = $CoreRepoRoot.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
 if ($ResolvedTarget.Equals($CoreRepoRoot, [StringComparison]::OrdinalIgnoreCase) -or
     $ResolvedTarget.StartsWith($RepoPrefix, [StringComparison]::OrdinalIgnoreCase)) {
-    throw "Target directory cannot be inside the agent-core repository: $ResolvedTarget"
+    throw "Target directory cannot be inside the s-protocol repository: $ResolvedTarget"
 }
 
-$DestCore = Join-Path $ResolvedTarget ".agent-core"
+$DestCore = Join-Path $ResolvedTarget ".s-protocol"
 
-# 1. Clean existing .agent-core (junction, symlink, or read-only folder)
+# 1. Clean existing .s-protocol (junction, symlink, or read-only folder)
 $existing = Get-Item -LiteralPath $DestCore -Force -ErrorAction SilentlyContinue
 if ($null -ne $existing) {
     if ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) {

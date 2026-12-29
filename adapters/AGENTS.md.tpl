@@ -1,9 +1,9 @@
 # Project Agent Instructions
 
 ## Core Foundation
-- **Mandatory first step**: Read `.agent-core/CORE.md` from disk before taking any action. If `.agent-core/CORE.md` is missing, STOP and tell the user.
-- **Strictly read-only**: Never modify any file under `.agent-core/`.
-- **Precedence**: `User Prompt > This File / Domain Rules > .agent-core/CORE.md`.
+- **Mandatory first step**: Read `.s-protocol/CORE.md` from disk before taking any action. If `.s-protocol/CORE.md` is missing, STOP and tell the user.
+- **Strictly read-only**: Never modify any file under `.s-protocol/`.
+- **Precedence**: `User Prompt > This File / Domain Rules > .s-protocol/CORE.md`.
 
 ## Environment & Commands
 - **Target runtime/stack**: <!-- e.g., Python 3.12, Node 22 / TypeScript, Kotlin 2.x / JVM 17 -->

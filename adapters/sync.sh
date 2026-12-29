@@ -72,13 +72,13 @@ fi
 
 RESOLVED_TARGET="$(cd "$TARGET_DIR" && pwd -P)"
 if [[ "$RESOLVED_TARGET" == "$CORE_REPO_ROOT" || "$RESOLVED_TARGET" == "$CORE_REPO_ROOT/"* ]]; then
-    echo "Error: Target directory cannot be inside the agent-core repository: $RESOLVED_TARGET" >&2
+    echo "Error: Target directory cannot be inside the s-protocol repository: $RESOLVED_TARGET" >&2
     exit 1
 fi
 
-DEST_CORE="$RESOLVED_TARGET/.agent-core"
+DEST_CORE="$RESOLVED_TARGET/.s-protocol"
 
-# 1. Clean existing .agent-core (symlink or read-only folder)
+# 1. Clean existing .s-protocol (symlink or read-only folder)
 if [[ -L "$DEST_CORE" ]]; then
     rm -f "$DEST_CORE"
 elif [[ -e "$DEST_CORE" ]]; then
