@@ -83,7 +83,7 @@ You own the path; gates enforce outcomes.
   - Edits to project/agent instructions.
   - Ambiguities affecting requirements, UX, contracts, or security.
 - **Never**:
-  - Modify `CORE.md` or `gates/*.md` (strictly read-only outside the `s-protocol` source itself).
+  - Modify `CORE.md` or `gates/*.md` (strictly read-only outside the `s-engineering-protocol` source itself).
   - Store or commit secrets or PII.
   - Edit generated or build artifacts.
   - Fabricate outputs or test results.

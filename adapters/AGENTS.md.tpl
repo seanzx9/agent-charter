@@ -1,6 +1,6 @@
 # Project Agent Instructions
 
-Before taking any action, read and follow `.s-protocol/CORE.md` (if missing, STOP and tell the user).
+Before taking any action, read and follow `.s-engineering-protocol/CORE.md` (if missing, STOP and tell the user).
 
 ## Environment & Commands
 - **Target runtime/stack**: <!-- language, runtime version, framework -->
