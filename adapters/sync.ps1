@@ -5,10 +5,7 @@ param(
     [ValidateSet("link", "copy")]
     [string]$Mode = "copy",
 
-    [switch]$InitAgentsMd,
-    [switch]$WithSkills,
-
-    [string]$SkillsDir = "skills"
+    [switch]$InitAgentsMd
 )
 
 $ErrorActionPreference = "Stop"
@@ -30,18 +27,6 @@ $RepoPrefix = $CoreRepoRoot.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorCha
 if ($ResolvedTarget.Equals($CoreRepoRoot, [StringComparison]::OrdinalIgnoreCase) -or
     $ResolvedTarget.StartsWith($RepoPrefix, [StringComparison]::OrdinalIgnoreCase)) {
     throw "Target directory cannot be inside the agent-core repository: $ResolvedTarget"
-}
-
-$SkillsRoot = $null
-if ($WithSkills) {
-    if ([string]::IsNullOrWhiteSpace($SkillsDir) -or [IO.Path]::IsPathRooted($SkillsDir)) {
-        throw "SkillsDir must be a relative path inside TargetDir: $SkillsDir"
-    }
-    $SkillsRoot = [IO.Path]::GetFullPath((Join-Path $ResolvedTarget $SkillsDir))
-    $TargetPrefix = $ResolvedTarget.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
-    if (-not $SkillsRoot.StartsWith($TargetPrefix, [StringComparison]::OrdinalIgnoreCase)) {
-        throw "SkillsDir cannot escape TargetDir: $SkillsDir"
-    }
 }
 
 $DestCore = Join-Path $ResolvedTarget ".agent-core"
@@ -117,40 +102,5 @@ if ($InitAgentsMd) {
         Write-Host "Created $DestAgents"
     } else {
         Write-Host "Skipped AGENTS.md (already exists)"
-    }
-}
-
-# 4. Optionally generate thin core-* SKILL.md wrappers
-if ($WithSkills) {
-    $TemplatePath = Join-Path $PSScriptRoot "SKILL.md.tpl"
-    $Template = [IO.File]::ReadAllText($TemplatePath, $Utf8NoBom)
-    $Skills = @(
-        @{ Name = "engineering"; Path = "CORE.md";        Desc = "Use for every engineering task: always-on core rules, risk tiers, and execution pipeline." },
-        @{ Name = "plan";        Path = "gates/plan.md";   Desc = "Interrogate ambiguities and produce a risk-scaled plan or design spec before coding." },
-        @{ Name = "debug";       Path = "gates/debug.md";  Desc = "Prove root cause or bottleneck with evidence and reproduction before proposing any fix." },
-        @{ Name = "ux";          Path = "gates/ux.md";     Desc = "Enforce user-first flows, error recovery, wireframes, and clutter-free UI before editing." },
-        @{ Name = "review";      Path = "gates/review.md"; Desc = "Self-audit changes or run adversarial read-only reviews for defects and zero slop." },
-        @{ Name = "verify";      Path = "gates/verify.md"; Desc = "Prove changes work via automated checks or a structured Manual Test Plan." }
-    )
-
-    $ValidDirs = @($Skills | ForEach-Object { "core-$($_.Name)" })
-    if (Test-Path -LiteralPath $SkillsRoot -PathType Container) {
-        Get-ChildItem -LiteralPath $SkillsRoot -Directory -Filter "core-*" | ForEach-Object {
-            if ($ValidDirs -notcontains $_.Name) {
-                Remove-Item -LiteralPath $_.FullName -Recurse -Force
-            }
-        }
-    }
-
-    foreach ($s in $Skills) {
-        $SkillDir = Join-Path $SkillsRoot "core-$($s.Name)"
-        New-Item -ItemType Directory -Path $SkillDir -Force | Out-Null
-        $Content = $Template.Replace("{{NAME}}", $s.Name).Replace("{{DESCRIPTION}}", $s.Desc).Replace("{{TARGET_PATH}}", $s.Path)
-        [IO.File]::WriteAllText((Join-Path $SkillDir "SKILL.md"), $Content, $Utf8NoBom)
-    }
-    Write-Host "Generated core-* SKILL.md wrappers in $SkillsRoot"
-
-    if ($Mode -eq "link") {
-        Write-Host "Warning: -Mode link with -WithSkills wrote files under $SkillsDir. Keep them uncommitted (e.g., via .git/info/exclude) because .agent-core/ is not committed in link mode."
     }
 }

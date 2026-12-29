@@ -1,17 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
-shopt -u patsub_replacement 2>/dev/null || true
 
 usage() {
     cat <<'EOF'
-Usage: sync.sh --target <dir> [--mode link|copy] [--init-agents-md] [--with-skills] [--skills-dir <rel-path>]
+Usage: sync.sh --target <dir> [--mode link|copy] [--init-agents-md]
 
 Options:
   --target <dir>         Target workspace directory (required)
   --mode <link|copy>     Deploy mode: symlink to core/ or read-only copy (default: copy)
   --init-agents-md       Scaffold root AGENTS.md if it does not already exist
-  --with-skills          Generate thin core-* SKILL.md wrappers
-  --skills-dir <path>    Relative skills directory inside target (default: skills)
   -h, --help             Show this help message
 EOF
 }
@@ -19,8 +16,6 @@ EOF
 TARGET_DIR=""
 MODE="copy"
 INIT_AGENTS_MD=0
-WITH_SKILLS=0
-SKILLS_DIR="skills"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -37,15 +32,6 @@ while [[ $# -gt 0 ]]; do
         --init-agents-md)
             INIT_AGENTS_MD=1
             shift
-            ;;
-        --with-skills)
-            WITH_SKILLS=1
-            shift
-            ;;
-        --skills-dir)
-            [[ $# -ge 2 ]] || { echo "Error: --skills-dir requires a value" >&2; exit 1; }
-            SKILLS_DIR="$2"
-            shift 2
             ;;
         -h|--help)
             usage
@@ -88,13 +74,6 @@ RESOLVED_TARGET="$(cd "$TARGET_DIR" && pwd -P)"
 if [[ "$RESOLVED_TARGET" == "$CORE_REPO_ROOT" || "$RESOLVED_TARGET" == "$CORE_REPO_ROOT/"* ]]; then
     echo "Error: Target directory cannot be inside the agent-core repository: $RESOLVED_TARGET" >&2
     exit 1
-fi
-
-if [[ "$WITH_SKILLS" -eq 1 ]]; then
-    if [[ -z "$SKILLS_DIR" || "$SKILLS_DIR" == /* || "$SKILLS_DIR" == ".." || "$SKILLS_DIR" == "../"* || "$SKILLS_DIR" == *"/.." || "$SKILLS_DIR" == *"/../"* ]]; then
-        echo "Error: --skills-dir must be a safe relative path inside target: $SKILLS_DIR" >&2
-        exit 1
-    fi
 fi
 
 DEST_CORE="$RESOLVED_TARGET/.agent-core"
@@ -144,55 +123,5 @@ if [[ "$INIT_AGENTS_MD" -eq 1 ]]; then
         echo "Created $DEST_AGENTS"
     else
         echo "Skipped AGENTS.md (already exists)"
-    fi
-fi
-
-# 4. Optionally generate thin core-* SKILL.md wrappers
-if [[ "$WITH_SKILLS" -eq 1 ]]; then
-    SKILLS_ROOT="$RESOLVED_TARGET/$SKILLS_DIR"
-    TEMPLATE="$(cat "$SCRIPT_DIR/SKILL.md.tpl")"
-
-    SKILL_ENTRIES=(
-        "engineering|CORE.md|Use for every engineering task: always-on core rules, risk tiers, and execution pipeline."
-        "plan|gates/plan.md|Interrogate ambiguities and produce a risk-scaled plan or design spec before coding."
-        "debug|gates/debug.md|Prove root cause or bottleneck with evidence and reproduction before proposing any fix."
-        "ux|gates/ux.md|Enforce user-first flows, error recovery, wireframes, and clutter-free UI before editing."
-        "review|gates/review.md|Self-audit changes or run adversarial read-only reviews for defects and zero slop."
-        "verify|gates/verify.md|Prove changes work via automated checks or a structured Manual Test Plan."
-    )
-
-    if [[ -d "$SKILLS_ROOT" ]]; then
-        for existing_dir in "$SKILLS_ROOT"/core-*; do
-            [[ -d "$existing_dir" ]] || continue
-            base_name="$(basename "$existing_dir")"
-            keep=0
-            for entry in "${SKILL_ENTRIES[@]}"; do
-                IFS='|' read -r s_name _ _ <<< "$entry"
-                if [[ "$base_name" == "core-$s_name" ]]; then
-                    keep=1
-                    break
-                fi
-            done
-            if [[ "$keep" -eq 0 ]]; then
-                rm -rf "$existing_dir"
-            fi
-        done
-    fi
-
-    for entry in "${SKILL_ENTRIES[@]}"; do
-        IFS='|' read -r s_name s_path s_desc <<< "$entry"
-        skill_dir="$SKILLS_ROOT/core-$s_name"
-        mkdir -p "$skill_dir"
-        content="$TEMPLATE"
-        content="${content//\{\{NAME\}\}/$s_name}"
-        content="${content//\{\{DESCRIPTION\}\}/$s_desc}"
-        content="${content//\{\{TARGET_PATH\}\}/$s_path}"
-        printf '%s\n' "$content" > "$skill_dir/SKILL.md"
-    done
-
-    echo "Generated core-* SKILL.md wrappers in $SKILLS_ROOT"
-
-    if [[ "$MODE" == "link" ]]; then
-        echo "Warning: --mode link with --with-skills wrote files under $SKILLS_DIR. Keep them uncommitted (e.g., via .git/info/exclude) because .agent-core/ is not committed in link mode."
     fi
 fi
