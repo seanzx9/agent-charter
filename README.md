@@ -1,4 +1,4 @@
-# eng-charter
+# agent-charter
 
 A stack-agnostic set of engineering principles for AI agents.
 
@@ -25,12 +25,12 @@ Follow these boundaries whenever maintaining or modifying this core.
 - Accumulate narrow scenario patches or tool jargon—when a real gap surfaces, generalize it into a universal principle instead of adding a one-off exception.
 - Couple to any specific IDE, model, or agent harness *(rules must work across flagship models, smaller subagents, and any tool that reads Markdown)*.
 - Define product requirements, architecture choices, or business logic *(governs how engineering work is done, not what to build)*.
-- Be modified on the fly inside target projects *(deployed `.eng-charter/` folders stay read-only to prevent drift; changes belong in this source repo, maintained by the repo owner, or in a separate fork for custom variants)*.
+- Be modified on the fly inside target projects *(deployed `.agent-charter/` folders stay read-only to prevent drift; changes belong in this source repo, maintained by the repo owner, or in a separate fork for custom variants)*.
 
 ## Structure
 
 ```text
-eng-charter/
+agent-charter/
 ├── core/
 │   ├── CORE.md          # Always-loaded principles
 │   └── gates/           # On-demand gates (plan, debug, ux, review, verify)
@@ -44,28 +44,28 @@ eng-charter/
 
 ## Setup
 
-Copy this prompt into your AI agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `eng-charter`)*:
+Copy this prompt into your AI agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `agent-charter`)*:
 
 ```text
-Import https://github.com/seanzx9/eng-charter into this project by following the "Agent instructions" under Setup in its README.
+Import https://github.com/seanzx9/agent-charter into this project by following the "Agent instructions" under Setup in its README.
 ```
 
 **Agent instructions:**
-1. Reuse a local `eng-charter` folder if present; otherwise clone it to a temp directory (never inside the target project) and delete the temp clone after syncing.
-2. Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(This also adds `.eng-charter/` to `.git/info/exclude` so it won't be committed accidentally. If scripts cannot run, copy `core/` into `.eng-charter/`, add `.eng-charter/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
+1. Reuse a local `agent-charter` folder if present; otherwise clone it to a temp directory (never inside the target project) and delete the temp clone after syncing.
+2. Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(This also adds `.agent-charter/` to `.git/info/exclude` so it won't be committed accidentally. If scripts cannot run, copy `core/` into `.agent-charter/`, add `.agent-charter/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
 3. If `AGENTS.md` already exists, prepend this line at the top without removing existing rules:
    ```markdown
-   Before taking any action, read and follow `.eng-charter/CORE.md` (if missing, STOP and tell the user).
+   Before taking any action, read and follow `.agent-charter/CORE.md` (if missing, STOP and tell the user).
    ```
    If `AGENTS.md` was newly created, fill in stack, build, test, and lint commands from the project's config files.
 4. If another tool-specific root instruction file (such as `CLAUDE.md` or `GEMINI.md`) already exists, prepend `Follow AGENTS.md in this repository root.` without overwriting existing content.
-5. Verify `.eng-charter/CORE.md` and `.eng-charter/gates/*.md` exist and `.eng-charter/` is excluded in Git. Do not edit `.eng-charter/`, change `.gitignore`, or commit unless asked.
+5. Verify `.agent-charter/CORE.md` and `.agent-charter/gates/*.md` exist and `.agent-charter/` is excluded in Git. Do not edit `.agent-charter/`, change `.gitignore`, or commit unless asked.
 
 <details>
 <summary>Manual or script setup (without an AI agent)</summary>
 
-1. **Get `eng-charter`:** Clone `https://github.com/seanzx9/eng-charter.git` (or copy/unzip it into a closed workspace).
-2. **Deploy into your project** from inside `eng-charter` (**Copy mode** works in any environment, including closed or sandboxed workspaces):
+1. **Get `agent-charter`:** Clone `https://github.com/seanzx9/agent-charter.git` (or copy/unzip it into a closed workspace).
+2. **Deploy into your project** from inside `agent-charter` (**Copy mode** works in any environment, including closed or sandboxed workspaces):
    ```powershell
    # Windows (PowerShell)
    powershell -ExecutionPolicy Bypass -File .\adapters\sync.ps1 -TargetDir "C:\path\to\your-project" -Mode copy -InitAgentsMd
@@ -74,9 +74,9 @@ Import https://github.com/seanzx9/eng-charter into this project by following the
    # macOS / Linux / WSL (Bash)
    ./adapters/sync.sh --target "/path/to/your-project" --mode copy --init-agents-md
    ```
-   - **Live Link (open local repos only):** Replace `copy` with `link`. *(Switch to `copy` if a sandbox or container blocks `.eng-charter/`.)*
-   - **Manual Copy (no scripts):** Copy `eng-charter/core/` into `<your-project>/.eng-charter/`, add `.eng-charter/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.
-   - **Git:** Both scripts automatically add `.eng-charter/` to `.git/info/exclude` (local-only, zero `.gitignore` diff) so it is never accidentally committed. Pass `-Track` / `--track` with copy mode only if you intentionally want to commit `.eng-charter/`.
+   - **Live Link (open local repos only):** Replace `copy` with `link`. *(Switch to `copy` if a sandbox or container blocks `.agent-charter/`.)*
+   - **Manual Copy (no scripts):** Copy `agent-charter/core/` into `<your-project>/.agent-charter/`, add `.agent-charter/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.
+   - **Git:** Both scripts automatically add `.agent-charter/` to `.git/info/exclude` (local-only, zero `.gitignore` diff) so it is never accidentally committed. Pass `-Track` / `--track` with copy mode only if you intentionally want to commit `.agent-charter/`.
 3. **Wire up `AGENTS.md`:** If you already had an `AGENTS.md`, paste the bootstrap line from Step 3 above at the top. If newly created, fill in your stack and commands. If your tool reads another root file (such as `CLAUDE.md` or `GEMINI.md`), create a 1-line file containing `Follow AGENTS.md in this repository root.`
 
 </details>
@@ -85,23 +85,23 @@ Import https://github.com/seanzx9/eng-charter into this project by following the
 
 ## Updating
 
-Copy this prompt into your AI agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `eng-charter`)*:
+Copy this prompt into your AI agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `agent-charter`)*:
 
 ```text
-Update `.eng-charter/` in this project from https://github.com/seanzx9/eng-charter by following the "Agent instructions" under Updating in its README.
+Update `.agent-charter/` in this project from https://github.com/seanzx9/agent-charter by following the "Agent instructions" under Updating in its README.
 ```
 
 **Agent instructions:**
-1. Record the current `source_commit` from `.eng-charter/.sync-meta` if present.
-2. If `.eng-charter/` is a symlink or junction (link mode), run `git pull` inside the linked `eng-charter` repo and stop.
-3. Otherwise (copy mode), use the provided or existing local `eng-charter` folder (running `git pull` if it is a Git checkout), or clone the latest `eng-charter` to a temp directory (never inside the target project). Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy` or `adapters/sync.sh --target "<project-root>" --mode copy`, then delete any temp clone. *(If scripts cannot run, replace `.eng-charter/` with the latest `core/` folder.)*
-4. Verify `.eng-charter/CORE.md` and `.eng-charter/gates/*.md` exist, leave `AGENTS.md` untouched, report the old vs. new `source_commit` (if available), and do not commit unless asked.
+1. Record the current `source_commit` from `.agent-charter/.sync-meta` if present.
+2. If `.agent-charter/` is a symlink or junction (link mode), run `git pull` inside the linked `agent-charter` repo and stop.
+3. Otherwise (copy mode), use the provided or existing local `agent-charter` folder (running `git pull` if it is a Git checkout), or clone the latest `agent-charter` to a temp directory (never inside the target project). Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy` or `adapters/sync.sh --target "<project-root>" --mode copy`, then delete any temp clone. *(If scripts cannot run, replace `.agent-charter/` with the latest `core/` folder.)*
+4. Verify `.agent-charter/CORE.md` and `.agent-charter/gates/*.md` exist, leave `AGENTS.md` untouched, report the old vs. new `source_commit` (if available), and do not commit unless asked.
 
 <details>
 <summary>Manual or script update (without an AI agent)</summary>
 
 - **Copy mode:** Re-run the `sync.ps1` / `sync.sh` copy command from Setup. Your `AGENTS.md` is never overwritten.
-- **Link mode:** Run `git pull` inside `eng-charter`.
-- **Manual Copy:** Replace `<your-project>/.eng-charter/` with the latest `eng-charter/core/` folder.
+- **Link mode:** Run `git pull` inside `agent-charter`.
+- **Manual Copy:** Replace `<your-project>/.agent-charter/` with the latest `agent-charter/core/` folder.
 
 </details>
