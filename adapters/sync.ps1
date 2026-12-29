@@ -31,12 +31,12 @@ $ResolvedTarget = [IO.Path]::GetFullPath((Resolve-Path -LiteralPath $TargetDir).
 $RepoPrefix = $CoreRepoRoot.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
 if ($ResolvedTarget.Equals($CoreRepoRoot, [StringComparison]::OrdinalIgnoreCase) -or
     $ResolvedTarget.StartsWith($RepoPrefix, [StringComparison]::OrdinalIgnoreCase)) {
-    throw "Target directory cannot be inside the se-core repository: $ResolvedTarget"
+    throw "Target directory cannot be inside the eng-charter repository: $ResolvedTarget"
 }
 
-$DestCore = Join-Path $ResolvedTarget ".se-core"
+$DestCore = Join-Path $ResolvedTarget ".eng-charter"
 
-# 1. Clean existing .se-core (junction, symlink, or read-only folder)
+# 1. Clean existing .eng-charter (junction, symlink, or read-only folder)
 $existing = Get-Item -LiteralPath $DestCore -Force -ErrorAction SilentlyContinue
 if ($null -ne $existing) {
     if ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) {
@@ -99,7 +99,7 @@ if ($Mode -eq "link") {
     Write-Host "Copied core + gates to $DestCore (read-only)"
 }
 
-# 3. Exclude .se-core/ in local .git/info/exclude unless -Track is set
+# 3. Exclude .eng-charter/ in local .git/info/exclude unless -Track is set
 if (-not $Track) {
     $ExcludePath = $null
     $GitCmd = Get-Command git -ErrorAction SilentlyContinue
@@ -131,10 +131,10 @@ if (-not $Track) {
             $existingText = [IO.File]::ReadAllText($ExcludePath, $Utf8NoBom)
         }
         $lines = @($existingText -split "`r?`n" | ForEach-Object { $_.Trim() })
-        if ($lines -notcontains ".se-core/" -and $lines -notcontains "/.se-core/") {
+        if ($lines -notcontains ".eng-charter/" -and $lines -notcontains "/.eng-charter/") {
             $prefix = if ($existingText.Length -gt 0 -and -not $existingText.EndsWith("`n")) { "`n" } else { "" }
-            [IO.File]::WriteAllText($ExcludePath, $existingText + $prefix + ".se-core/`n", $Utf8NoBom)
-            Write-Host "Added .se-core/ to $ExcludePath"
+            [IO.File]::WriteAllText($ExcludePath, $existingText + $prefix + ".eng-charter/`n", $Utf8NoBom)
+            Write-Host "Added .eng-charter/ to $ExcludePath"
         }
     }
 }

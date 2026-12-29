@@ -1,23 +1,19 @@
 # Plan Gate
-- **Trigger**: Medium-risk or High-risk tasks, OR design/spec tasks.
-- **Blocked until**: Zero blocking ambiguities or unresolved platform constraints remain.
+- **Trigger**: Medium or High tasks, design/spec tasks, or options/brainstorming.
+- **Blocked until**: Blocking ambiguities are resolved *(except options mode or assumption-labeled draft specs)*.
 
-## Step 1: Interrogate (Skip Only If Requirements Are 100% Explicit)
-- Check existing source and environment config before asking any question.
-- **Blocking ambiguity** (requirements, UX, contracts, security, architecture): STOP and ask.
-- **Minor ambiguity** (easily reversible): State your assumption and proceed.
-- Batch 1–5 independent questions with a **recommended default** for each.
-- Ask dependent follow-up questions one at a time.
+## Step 1: Interrogate (Skip If Explicit or Options Mode)
+- Inspect available source/config first; merge `CORE.md` Step 4 UX and requirement questions into **one** batch.
+- **Blocking** *(core requirements, material UX, contracts, security, architecture, critical sizing/constraints)*: STOP and ask *(options mode responds immediately; broad specs may ask or emit an assumption-labeled draft)*.
+- **Minor** *(easily reversible defaults)*: State the assumption and proceed.
+- Batch 1–5 independent questions with a **recommended default** *(`CORE.md` `Priority`)*; ask dependent follow-ups one at a time.
 
-## Step 2: Plan
-- Make the simple, modern thing work first.
-- Incorporate UX constraints from `gates/ux.md` whenever the task is user-facing.
-- Prioritize measurable system health over perfection.
-- Model complex state with explicit data structures/types instead of scattered booleans.
-- **Medium**: Output 3–5 bullets (approach, affected files/units & callers, verification, edge cases), then proceed unless blocked.
-- **High**: Confirm shared understanding of the goal, then output design, affected modules/callers/contracts, rollback risk, ordered working slices, verification plan, and trade-offs.
-- **High approval**: Wait for explicit user approval before editing.
-- **Design / spec (no edits)**: Output the High-level design/spec (plus UX/wireframes if user-facing) and stop with 0 edits.
+## Step 2: Plan / Spec / Options
+- Start simple and measurable; use explicit types instead of scattered booleans; apply `gates/ux.md` when human-facing.
+- **Options (0 edits)**: Compare N options with trade-offs, assumptions, and a recommended default.
+- **Medium**: 3–5 bullets *(approach, affected units/callers, verification, edge cases)*; proceed unless blocked.
+- **High**: Confirm the goal; output design, affected callers/contracts, rollback risk, ordered slices *(greenfield software: build/test/lint foundations first; single-change High plans: compact impact, safety/rollback, and verification)*, verification plan, and trade-offs. Wait for approval *(unless already approved via Step 2 override)*.
+- **Spec (0 edits)**: UX/wireframes if human-facing, trade-offs, plus architecture, contracts, and failure/recovery semantics when technical. Note assumptions and open decisions; 0 edits.
 
 ## Exit
-- All blocking ambiguities are resolved and the required plan/spec is stated (waiting for approval on High-risk changes, or stopping with 0 edits for design/spec tasks).
+- Blocking ambiguities resolved *(exempt for options mode or assumption-labeled draft specs)*; required plan, spec, or options delivered *(wait if High; 0 edits for options/specs)*.

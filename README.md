@@ -1,21 +1,38 @@
-# se-core
+# eng-charter
 
-A stack-agnostic set of engineering rules for AI coding agents. It keeps always-on rules in one small file (`CORE.md`) and loads phase-specific gates (`plan`, `debug`, `ux`, `review`, `verify`) only when needed.
+A stack-agnostic set of engineering principles for AI agents.
 
-## What It Covers
+## How It Works
 
-- **Project rules stay in your repo:** Precedence is `User Prompt > Project AGENTS.md > CORE.md`. Put language, framework, and repo rules in `AGENTS.md`; `.se-core/` stays read-only.
+- **Precedence:** `User Prompt > Project AGENTS.md > CORE.md` *(hard safety and integrity rules in `Never` cannot be overridden)*.
 - **Change pipeline:** `Inspect → Pre-Flight → [Debug] → [UX] → [Plan] → Implement → Review → Verify` *(bracketed gates run only when triggered)*.
-- **Read-only routes (0 edits):** Q&A, debugging (`debug`), reviews (`review` + `[ux]`), and specs (`[ux]` + `plan`) run without modifying files.
-- **Risk-scaled planning:** Small localized edits skip planning; larger changes outline a short plan; high-risk work (architecture, schema, public API, security/auth, or destructive changes) waits for approval. Blocking ambiguities always pause to ask.
-- **Bounded verification:** Changes require passing checks (or a Manual Test Plan when automation isn't available). Failed checks retry automatically and stop if the agent gets stuck, oscillates, or hits an environment blocker.
+- **Risk-scaled planning:** Small localized edits skip planning; medium work outlines a short plan; high-risk work *(e.g., breaking contracts, architecture or security-model changes, production config, major upgrades, or irreversible live actions)* waits for approval. Blocking ambiguities pause to ask.
+- **Bounded verification:** Changes require passing applicable checks, plus a Manual Test Plan for unautomated or non-local behavior. Failed checks retry automatically and stop if the agent gets stuck, oscillates, or hits an environment blocker.
+
+## Scope & Guardrails
+
+Follow these boundaries whenever maintaining or modifying this core.
+
+**Meant to do:**
+- Enforce universal, stack-agnostic engineering discipline across any codebase *(such as problem-first thinking, root-cause fixes, explicit resource bounds, input/secret safety, clear error recovery, user-first UX, and minimal diffs)*.
+- Route all common engineering work under one proportional pipeline—from quick Q&A, docs, and isolated prototypes to full changes, debugging, design specs, and read-only audits.
+- Keep always-on context small (`CORE.md`) and move phase-specific rigor into on-demand gates (`plan`, `debug`, `ux`, `review`, `verify`) loaded only when triggered.
+- Scale upfront planning with risk while keeping safety, review, and evidence-based verification non-negotiable *(with bounded retry loops and manual fallbacks when automation is unavailable)*.
+- Deploy cleanly into both open Git repos (`link`) and closed or air-gapped workspaces (`copy`) without polluting project `.gitignore` files.
+
+**Not meant to do:**
+- Contain language, framework, tooling, or domain-specific rules *(those belong in each project's `AGENTS.md` or local skills)*.
+- Accumulate narrow scenario patches or tool jargon—when a real gap surfaces, generalize it into a universal principle instead of adding a one-off exception.
+- Couple to any specific IDE, model, or agent harness *(rules must work across flagship models, smaller subagents, and any tool that reads Markdown)*.
+- Define product requirements, architecture choices, or business logic *(governs how engineering work is done, not what to build)*.
+- Be modified on the fly inside target projects *(deployed `.eng-charter/` folders stay read-only to prevent drift; changes belong in this source repo, maintained by the repo owner, or in a separate fork for custom variants)*.
 
 ## Structure
 
 ```text
-se-core/
+eng-charter/
 ├── core/
-│   ├── CORE.md          # Always-loaded rules
+│   ├── CORE.md          # Always-loaded principles
 │   └── gates/           # On-demand gates (plan, debug, ux, review, verify)
 └── adapters/
     ├── AGENTS.md.tpl    # Starter project AGENTS.md
@@ -27,28 +44,28 @@ se-core/
 
 ## Setup
 
-Copy this prompt into your AI coding agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `se-core`)*:
+Copy this prompt into your AI agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `eng-charter`)*:
 
 ```text
-Import https://github.com/seanzx9/se-core into this project by following the "Agent instructions" under Setup in its README.
+Import https://github.com/seanzx9/eng-charter into this project by following the "Agent instructions" under Setup in its README.
 ```
 
 **Agent instructions:**
-1. Reuse a local `se-core` folder if present; otherwise clone it to a temp directory (never inside the target project) and delete the temp clone after syncing.
-2. Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(This also adds `.se-core/` to `.git/info/exclude` so it won't be committed accidentally. If scripts cannot run, copy `core/` into `.se-core/`, add `.se-core/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
+1. Reuse a local `eng-charter` folder if present; otherwise clone it to a temp directory (never inside the target project) and delete the temp clone after syncing.
+2. Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(This also adds `.eng-charter/` to `.git/info/exclude` so it won't be committed accidentally. If scripts cannot run, copy `core/` into `.eng-charter/`, add `.eng-charter/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
 3. If `AGENTS.md` already exists, prepend this line at the top without removing existing rules:
    ```markdown
-   Before taking any action, read and follow `.se-core/CORE.md` (if missing, STOP and tell the user).
+   Before taking any action, read and follow `.eng-charter/CORE.md` (if missing, STOP and tell the user).
    ```
    If `AGENTS.md` was newly created, fill in stack, build, test, and lint commands from the project's config files.
 4. If another tool-specific root instruction file (such as `CLAUDE.md` or `GEMINI.md`) already exists, prepend `Follow AGENTS.md in this repository root.` without overwriting existing content.
-5. Verify `.se-core/CORE.md` and `.se-core/gates/*.md` exist and `.se-core/` is excluded in Git. Do not edit `.se-core/`, change `.gitignore`, or commit unless asked.
+5. Verify `.eng-charter/CORE.md` and `.eng-charter/gates/*.md` exist and `.eng-charter/` is excluded in Git. Do not edit `.eng-charter/`, change `.gitignore`, or commit unless asked.
 
 <details>
 <summary>Manual or script setup (without an AI agent)</summary>
 
-1. **Get `se-core`:** Clone `https://github.com/seanzx9/se-core.git` (or copy/unzip it into a closed workspace).
-2. **Deploy into your project** from inside `se-core` (**Copy mode** works everywhere—open, closed, sandboxed, Docker, and WSL):
+1. **Get `eng-charter`:** Clone `https://github.com/seanzx9/eng-charter.git` (or copy/unzip it into a closed workspace).
+2. **Deploy into your project** from inside `eng-charter` (**Copy mode** works in any environment, including closed or sandboxed workspaces):
    ```powershell
    # Windows (PowerShell)
    powershell -ExecutionPolicy Bypass -File .\adapters\sync.ps1 -TargetDir "C:\path\to\your-project" -Mode copy -InitAgentsMd
@@ -57,9 +74,9 @@ Import https://github.com/seanzx9/se-core into this project by following the "Ag
    # macOS / Linux / WSL (Bash)
    ./adapters/sync.sh --target "/path/to/your-project" --mode copy --init-agents-md
    ```
-   - **Live Link (open local repos only):** Replace `copy` with `link`. *(Switch to `copy` if a sandbox or container blocks `.se-core/`.)*
-   - **Manual Copy (no scripts):** Copy `se-core/core/` into `<your-project>/.se-core/`, add `.se-core/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.
-   - **Git:** Both scripts automatically add `.se-core/` to `.git/info/exclude` (local-only, zero `.gitignore` diff) so it is never accidentally committed. Pass `-Track` / `--track` with copy mode only if you intentionally want to commit `.se-core/`.
+   - **Live Link (open local repos only):** Replace `copy` with `link`. *(Switch to `copy` if a sandbox or container blocks `.eng-charter/`.)*
+   - **Manual Copy (no scripts):** Copy `eng-charter/core/` into `<your-project>/.eng-charter/`, add `.eng-charter/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.
+   - **Git:** Both scripts automatically add `.eng-charter/` to `.git/info/exclude` (local-only, zero `.gitignore` diff) so it is never accidentally committed. Pass `-Track` / `--track` with copy mode only if you intentionally want to commit `.eng-charter/`.
 3. **Wire up `AGENTS.md`:** If you already had an `AGENTS.md`, paste the bootstrap line from Step 3 above at the top. If newly created, fill in your stack and commands. If your tool reads another root file (such as `CLAUDE.md` or `GEMINI.md`), create a 1-line file containing `Follow AGENTS.md in this repository root.`
 
 </details>
@@ -68,23 +85,23 @@ Import https://github.com/seanzx9/se-core into this project by following the "Ag
 
 ## Updating
 
-Copy this prompt into your AI coding agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `se-core`)*:
+Copy this prompt into your AI agent from inside the target project *(in a closed/air-gapped workspace, replace the URL with your local path to `eng-charter`)*:
 
 ```text
-Update `.se-core/` in this project from https://github.com/seanzx9/se-core by following the "Agent instructions" under Updating in its README.
+Update `.eng-charter/` in this project from https://github.com/seanzx9/eng-charter by following the "Agent instructions" under Updating in its README.
 ```
 
 **Agent instructions:**
-1. Record the current `source_commit` from `.se-core/.sync-meta` if present.
-2. If `.se-core/` is a symlink or junction (link mode), run `git pull` inside the linked `se-core` repo and stop.
-3. Otherwise (copy mode), use the provided or existing local `se-core` folder (running `git pull` if it is a Git checkout), or clone the latest `se-core` to a temp directory (never inside the target project). Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy` or `adapters/sync.sh --target "<project-root>" --mode copy`, then delete any temp clone. *(If scripts cannot run, replace `.se-core/` with the latest `core/` folder.)*
-4. Verify `.se-core/CORE.md` and `.se-core/gates/*.md` exist, leave `AGENTS.md` untouched, report the old vs. new `source_commit` (if available), and do not commit unless asked.
+1. Record the current `source_commit` from `.eng-charter/.sync-meta` if present.
+2. If `.eng-charter/` is a symlink or junction (link mode), run `git pull` inside the linked `eng-charter` repo and stop.
+3. Otherwise (copy mode), use the provided or existing local `eng-charter` folder (running `git pull` if it is a Git checkout), or clone the latest `eng-charter` to a temp directory (never inside the target project). Run `powershell -ExecutionPolicy Bypass -File adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy` or `adapters/sync.sh --target "<project-root>" --mode copy`, then delete any temp clone. *(If scripts cannot run, replace `.eng-charter/` with the latest `core/` folder.)*
+4. Verify `.eng-charter/CORE.md` and `.eng-charter/gates/*.md` exist, leave `AGENTS.md` untouched, report the old vs. new `source_commit` (if available), and do not commit unless asked.
 
 <details>
 <summary>Manual or script update (without an AI agent)</summary>
 
 - **Copy mode:** Re-run the `sync.ps1` / `sync.sh` copy command from Setup. Your `AGENTS.md` is never overwritten.
-- **Link mode:** Run `git pull` inside `se-core`.
-- **Manual Copy:** Replace `<your-project>/.se-core/` with the latest `se-core/core/` folder.
+- **Link mode:** Run `git pull` inside `eng-charter`.
+- **Manual Copy:** Replace `<your-project>/.eng-charter/` with the latest `eng-charter/core/` folder.
 
 </details>

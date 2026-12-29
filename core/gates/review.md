@@ -1,31 +1,24 @@
 # Review Gate
-- **Trigger**: Mandatory after any edit, OR for any read-only code/config review or audit.
-- **Blocked until**: Target code/config, its callers/dependents, and applicable project/domain guidelines are inspected.
+- **Trigger**: Mandatory after any edit or live action, or for read-only reviews and audits.
+- **Blocked until**: Target artifacts, *available* callers/dependents, and project/domain rules are inspected *(report missing external context as blind spots)*.
 
 ## Mindset
-- Treat the implementation as guilty until proven safe.
-- Actively hunt for how it breaks under bad input, concurrency, scale, retries, or malicious use.
-- Never rubber-stamp changes or pad reviews with praise.
+- Treat changes as guilty until proven safe; hunt for failures under bad input, concurrency, scale, retries, or abuse. Never rubber-stamp or pad with praise.
 
-## Checklist
-- **Project rules**: Verify strict compliance with all applicable project/domain guidelines, architecture rules, and best practices.
-- **Root fix**: Confirm the change solves the problem at the source with zero bandaid workarounds.
-- **Scope**: Confirm every change traces to the task or a zero-risk cleanup in touched code/config.
-- **Security**: Verify auth/permissions, untrusted input handling, injection safety, and zero secret/PII exposure.
-- **UX**: If user-facing behavior, copy, or errors changed, confirm `gates/ux.md` requirements still hold.
-- **Edge cases**: Verify null, empty, boundary, race condition, and error paths are handled explicitly.
-- **Bounds**: Verify loops, queries, payloads, concurrency, and retries have explicit limits.
-- **Lifecycle**: Verify resources, listeners, and background work clean up properly.
-- **Contracts**: Verify write operations handle retries/idempotency and preserve backward compatibility unless breaking changes were approved.
-- **Modernity**: Verify implementation uses stable, non-deprecated platform idioms consistent with the codebase, with no premature abstractions.
-- **Config**: Verify zero hardcoded environment-specific values.
-- **Anti-slop**: Strip dead code, unused imports, unjustified warning suppressions, debug logs, narrating comments, and bloated prose from code and response.
-- **Proportionality**: Surface only real defects, high-impact bottlenecks, or stale project/agent instructions; skip style nitpicks.
+## Checklist *(Docs / trivial edits: accuracy, links, formatting, rule consistency, zero secrets)*
+- **Project rules**: Strict compliance with applicable project/domain rules.
+- **Root fix**: Solves at the source with zero bandaid workarounds.
+- **Scope**: Traces to the task or zero-risk cleanup in touched code/config.
+- **Security**: Auth/permissions, untrusted input, injection safety, zero secret/PII exposure *(warn to rotate + check history if committed)*.
+- **UX**: Touched or audited human-facing surfaces satisfy `gates/ux.md`.
+- **Edge cases**: Null, empty, boundary, race, and error paths handled explicitly.
+- **Bounds & accuracy**: Explicit limits on loops, retries, payloads, concurrency, data scans, retention, and cost/scale growth; preserve data integrity and aggregation accuracy.
+- **Lifecycle & resilience**: Clean up resources, listeners, and background work; survive restarts; protect critical systems against single points of failure, data loss, and accidental deletion.
+- **Contracts**: Write retries/idempotency and backward compatibility unless breaking changes were approved.
+- **Modernity & config**: Stable codebase-aligned idioms, no premature abstractions, no hardcoded env values.
+- **Anti-slop**: Strip dead or unused code, unjustified suppressions, debug logs, narrating comments, and bloated prose.
+- **Proportionality**: Report real defects, bottlenecks, UX gaps, or stale instructions; skip nitpicks.
 
 ## Exit
-- **After edits**: Fix all violations within approved scope silently before responding; STOP and ask first if a fix crosses approval boundaries or raises the Risk Tier.
-- **Read-only review**:
-  - Make 0 edits.
-  - Rank findings by severity (`Critical` > `High` > `Medium`).
-  - For each finding, cite the exact location, the violated project rule (if any), the concrete failure scenario, and the minimal fix direction.
-  - If no real defects exist, state that explicitly, list what was verified, and note any unverified blind spots or risks.
+- **After edits / live actions**: Fix violations in scope silently *(respect `Project/Domain Rules` overrides and Step 2 overrides logged in `Risks`; ask first if a fix raises risk or approval scope)*.
+- **Read-only (0 edits)**: Rank findings (`Critical` > `High` > `Medium`; `Low` allowed for UX audits) with location, violated rule, concrete failure/impact scenario, and minimal fix. Tailor to audit goal *(e.g., trust boundaries/mitigations for security; failure modes, data protection, and cost drivers for reliability/ops)*. Always list verified scope and blind spots *(state explicitly if no real defects exist)*.

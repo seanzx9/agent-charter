@@ -1,26 +1,22 @@
 # UX Gate
-- **Trigger**: Any change or design affecting a human user's experience (UI, wireframes, APIs, CLIs, workflows, errors, notifications, or perceived speed). Load before planning or editing.
-- **Blocked until**: Target user (end-user or developer) and their primary goal are defined.
+- **Trigger**: Human-facing UI, wireframes, external APIs, CLIs, user workflows, errors, or notifications *(exclude internal automation and behavior-preserving internal refactors/speedups)*.
+- **Blocked until**: Target user/scope and primary goal are defined *(options, prototypes, draft specs, audits, and Low tasks may proceed with stated assumptions; otherwise merge questions into `gates/plan.md`'s batch)*.
 
 ## Universal UX (Always Apply)
-- Make flows, names, flags, and contracts self-evident with sensible defaults.
-- Never expose raw stack traces or cryptic error codes.
-- State errors in plain language with the exact recovery step.
-- Show immediate, clear feedback for every user action.
-- Bound latency and avoid blocking waits.
-- Guard destructive actions with clear confirmation or undo paths.
+- Make flows, names, options, and contracts self-evident with sensible defaults.
+- **Errors**: Never expose stack traces or cryptic internal codes; state plain language + exact recovery step.
+- Give immediate feedback, bound latency and blocking waits, respect accessibility/motion preferences, and guard destructive actions with confirmation or undo.
+- **Command-line interfaces**: Separate primary output from errors/diagnostics, use consistent exit codes, and behave safely in non-interactive runs.
 
-## Visual UI (Apply When Designing or Touching Views, Wireframes, Layouts, or Components)
-- Keep layouts clutter-free with generous whitespace.
-- Cut any element whose removal does not hurt the user's task.
-- Keep one clear primary action per view.
-- Tuck secondary actions behind progressive disclosure.
+## Visual UI *(Rendered Layouts, Visual States, Interactive Controls, UI Specs, or Wireframes)*
+*(Skip for non-visual logic and micro copy/motion tweaks. Apply to elements you control; where a host platform owns base styling or accessibility primitives, focus on hierarchy, progressive disclosure, and avoiding clutter, dense input walls, or intrusive popups.)*
+- Keep layouts clutter-free with generous whitespace; cut non-essential elements.
+- Use clear visual hierarchy *(at most one primary action per task view)*; tuck secondary actions behind progressive disclosure.
 - Reuse existing design tokens and native/shared components before custom styles.
-- Handle all 4 states: **populated**, **loading**, **empty** (with next action), and **error** (plain language + recovery).
-- Enforce readable contrast, semantic structure and screen-reader labels, keyboard/focus order, responsive overflow, and comfortable touch/click targets.
-- Follow native platform conventions; avoid blocking popups for routine feedback, dense input walls, or unlabeled icons.
-- For wireframes and mockups, prioritize layout zones, information hierarchy, and interaction flows over visual polish.
-- Present wireframes in a scannable structure (e.g., ASCII layout, component hierarchy, or annotated flow) that is easy to iterate on.
+- Handle **populated** state plus **loading**, **empty** *(with next action)*, and **error** *(plain language + recovery)* for dynamic or failure-capable views.
+- Enforce readable contrast, semantic labels, keyboard/focus order, responsive overflow, and comfortable touch/click targets.
+- Follow platform conventions; avoid blocking popups for routine feedback, dense input walls, or unlabeled icons.
+- **Wireframes / wireframe-fidelity prototypes**: Prioritize layout zones, hierarchy, and flows in scannable form *(ASCII layout, component tree, annotated flow, or standalone mockup)*; visual polish may wait unless requested.
 
 ## Exit
-- Confirm user goal, intuitive flow, error recovery, and (if visual) zero clutter, all 4 states, overflow, and accessibility are designed into the plan/implementation and covered in verification (or in the wireframe/spec for design-only tasks).
+- Confirm user/scope, flow, error recovery, and applicable Visual UI checks are covered in the plan/implementation, spec, or read-only audit *(`gates/review.md` format; note runtime-only contrast/focus blind spots)*.

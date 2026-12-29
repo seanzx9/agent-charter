@@ -9,7 +9,7 @@ Options:
   --target <dir>         Target workspace directory (required)
   --mode <link|copy>     Deploy mode: symlink to core/ or read-only copy (default: copy)
   --init-agents-md       Scaffold root AGENTS.md if it does not already exist
-  --track                Skip adding .se-core/ to .git/info/exclude (copy mode only)
+  --track                Skip adding .eng-charter/ to .git/info/exclude (copy mode only)
   -h, --help             Show this help message
 EOF
 }
@@ -83,13 +83,13 @@ fi
 
 RESOLVED_TARGET="$(cd "$TARGET_DIR" && pwd -P)"
 if [[ "$RESOLVED_TARGET" == "$CORE_REPO_ROOT" || "$RESOLVED_TARGET" == "$CORE_REPO_ROOT/"* ]]; then
-    echo "Error: Target directory cannot be inside the se-core repository: $RESOLVED_TARGET" >&2
+    echo "Error: Target directory cannot be inside the eng-charter repository: $RESOLVED_TARGET" >&2
     exit 1
 fi
 
-DEST_CORE="$RESOLVED_TARGET/.se-core"
+DEST_CORE="$RESOLVED_TARGET/.eng-charter"
 
-# 1. Clean existing .se-core (symlink or read-only folder)
+# 1. Clean existing .eng-charter (symlink or read-only folder)
 if [[ -L "$DEST_CORE" ]]; then
     rm -f "$DEST_CORE"
 elif [[ -e "$DEST_CORE" ]]; then
@@ -126,7 +126,7 @@ EOF
     echo "Copied core + gates to $DEST_CORE (read-only)"
 fi
 
-# 3. Exclude .se-core/ in local .git/info/exclude unless --track is set
+# 3. Exclude .eng-charter/ in local .git/info/exclude unless --track is set
 if [[ "$TRACK" -eq 0 ]]; then
     EXCLUDE_PATH=""
     if command -v git >/dev/null 2>&1; then
@@ -144,12 +144,12 @@ if [[ "$TRACK" -eq 0 ]]; then
 
     if [[ -n "$EXCLUDE_PATH" ]]; then
         mkdir -p "$(dirname "$EXCLUDE_PATH")"
-        if [[ ! -f "$EXCLUDE_PATH" ]] || ! grep -qE '^[[:space:]]*/?\.se-core/[[:space:]]*$' "$EXCLUDE_PATH"; then
+        if [[ ! -f "$EXCLUDE_PATH" ]] || ! grep -qE '^[[:space:]]*/?\.eng-charter/[[:space:]]*$' "$EXCLUDE_PATH"; then
             if [[ -s "$EXCLUDE_PATH" ]] && [[ -n "$(tail -c 1 "$EXCLUDE_PATH")" ]]; then
                 printf '\n' >> "$EXCLUDE_PATH"
             fi
-            printf '.se-core/\n' >> "$EXCLUDE_PATH"
-            echo "Added .se-core/ to $EXCLUDE_PATH"
+            printf '.eng-charter/\n' >> "$EXCLUDE_PATH"
+            echo "Added .eng-charter/ to $EXCLUDE_PATH"
         fi
     fi
 fi
