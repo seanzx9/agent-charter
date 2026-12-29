@@ -27,7 +27,7 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
      - Trace *available* callers, state, and tests *(run baseline tests before refactors; skip Risk Tier on read-only, spec, or options tasks; note missing external context as assumptions or blind spots)*.
   2. **Pre-Flight**:
      - **No-op**: If an active existing solution already covers the request, STOP *(0 edits)* and cite its location and coverage.
-     - **Pushback**: Stop for bugs, security flaws, breaking contracts, irreversible loss, UX/perf regressions, symptom patches, unjustified suppressions, skipped required gates, or needless complexity. Disagree *once* concisely *(risk, better option, clarifying questions)* and wait.
+     - **Pushback**: Stop for bugs, security flaws, data-integrity hazards, breaking contracts, irreversible loss, UX/perf regressions, unsound architecture or brittle special-casing, symptom patches, unjustified suppressions, skipped required gates, or needless complexity. Disagree *once* concisely *(risk, better option, clarifying questions)* and wait.
      - An override outside `Autonomy → Never` *(or accepting your option)* approves that scoped risk; log it in `Risks` without pausing again unless scope grows.
   3. **Debug Gate** (`gates/debug.md`): Bugs, regressions, and performance, size, or cost bottlenecks.
   4. **UX Gate** (`gates/ux.md`): Human-facing surfaces and workflows *(re-trigger if Step 5 chooses a UX-impacting change)*.
