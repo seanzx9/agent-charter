@@ -4,12 +4,12 @@
 
 ## Step 1: Interrogate (Skip If Explicit or Options Mode)
 - Inspect available source/config first; merge `CORE.md` Step 4 UX and requirement questions into **one** batch.
-- **Blocking** *(core requirements, material UX, contracts, security, architecture, critical sizing/constraints)*: STOP and ask *(options mode responds immediately; broad specs may ask or emit an assumption-labeled draft)*.
+- **Blocking** *(core requirements, material UX, contracts, security, architecture, critical sizing/cost constraints)*: STOP and ask *(options mode responds immediately; broad specs may ask or emit an assumption-labeled draft)*.
 - **Minor** *(easily reversible defaults)*: State the assumption and proceed.
-- Batch 1–5 independent questions with a **recommended default** *(`CORE.md` `Priority`)*; ask dependent follow-ups one at a time.
+- Batch 1–5 independent questions with a **recommended default** *(`CORE.md` `Priority` + `Cost efficiency`)*; ask dependent follow-ups one at a time.
 
 ## Step 2: Plan / Spec / Options
-- Start simple and measurable; use explicit types instead of scattered booleans; apply `gates/ux.md` when human-facing.
+- Start simple, measurable, and cost-proportional; surface material cost-vs-quality trade-offs when options differ significantly; use explicit types instead of scattered booleans; apply `gates/ux.md` when human-facing.
 - **Options (0 edits)**: Compare N options with trade-offs, assumptions, and a recommended default.
 - **Medium**: 3–5 bullets *(approach, affected units/callers, verification, edge cases)*; proceed unless blocked.
 - **High**: Confirm the goal; output design, affected callers/contracts, rollback risk, ordered slices *(greenfield software: build/test/lint foundations first; single-change High plans: compact impact, safety/rollback, and verification)*, verification plan, and trade-offs. Wait for approval *(unless already approved via Step 2 override)*.

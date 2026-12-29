@@ -15,7 +15,7 @@ A stack-agnostic set of engineering principles for AI agents.
 Follow these boundaries whenever maintaining or modifying this core.
 
 **Meant to do:**
-- Enforce universal, stack-agnostic engineering discipline across any codebase *(such as problem-first thinking, root-cause fixes, explicit resource bounds, input/secret safety, clear error recovery, user-first UX, plain and specific writing, and minimal diffs)*.
+- Enforce universal, stack-agnostic engineering discipline across any codebase *(such as problem-first thinking, root-cause fixes, explicit resource bounds, cost-proportional choices, input/secret safety, clear error recovery, user-first UX, plain and specific writing, and minimal diffs)*.
 - Route all common engineering work under one proportional pipeline, from quick Q&A, docs, and isolated prototypes to full changes, debugging, design specs, and read-only audits.
 - Keep always-on context small (`CORE.md`) and move phase-specific rigor into on-demand gates (`plan`, `debug`, `ux`, `review`, `verify`, `writing`) loaded only when triggered.
 - Scale upfront planning with risk while keeping safety, review, and evidence-based verification non-negotiable *(with bounded retry loops and manual fallbacks when automation is unavailable)*.
