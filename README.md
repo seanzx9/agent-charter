@@ -7,6 +7,7 @@ A stack-agnostic set of engineering principles for AI agents.
 - **Precedence:** `User Prompt > Project AGENTS.md > CORE.md` *(hard safety and integrity rules in `Never` cannot be overridden)*.
 - **Change pipeline:** `Inspect → Pre-Flight → [Debug] → [UX] → [Plan] → Implement → Review → Verify` *(bracketed gates run only when triggered)*.
 - **Risk-scaled planning:** Small localized edits skip planning; medium work outlines a short plan; high-risk work *(e.g., breaking contracts, architecture or security-model changes, production config, major upgrades, or irreversible live actions)* waits for approval. Blocking ambiguities pause to ask.
+- **Plain writing:** All output *(responses, docs, UI copy, comments, commit text)* leads with the point and cuts filler, hype, and common AI writing patterns. Project style rules *(terminology, casing, tone)* override.
 - **Bounded verification:** Changes require passing applicable checks, plus a Manual Test Plan for unautomated or non-local behavior. Failed checks retry automatically and stop if the agent gets stuck, oscillates, or hits an environment blocker.
 
 ## Scope & Guardrails
@@ -14,15 +15,15 @@ A stack-agnostic set of engineering principles for AI agents.
 Follow these boundaries whenever maintaining or modifying this core.
 
 **Meant to do:**
-- Enforce universal, stack-agnostic engineering discipline across any codebase *(such as problem-first thinking, root-cause fixes, explicit resource bounds, input/secret safety, clear error recovery, user-first UX, and minimal diffs)*.
-- Route all common engineering work under one proportional pipeline—from quick Q&A, docs, and isolated prototypes to full changes, debugging, design specs, and read-only audits.
-- Keep always-on context small (`CORE.md`) and move phase-specific rigor into on-demand gates (`plan`, `debug`, `ux`, `review`, `verify`) loaded only when triggered.
+- Enforce universal, stack-agnostic engineering discipline across any codebase *(such as problem-first thinking, root-cause fixes, explicit resource bounds, input/secret safety, clear error recovery, user-first UX, plain and specific writing, and minimal diffs)*.
+- Route all common engineering work under one proportional pipeline, from quick Q&A, docs, and isolated prototypes to full changes, debugging, design specs, and read-only audits.
+- Keep always-on context small (`CORE.md`) and move phase-specific rigor into on-demand gates (`plan`, `debug`, `ux`, `review`, `verify`, `writing`) loaded only when triggered.
 - Scale upfront planning with risk while keeping safety, review, and evidence-based verification non-negotiable *(with bounded retry loops and manual fallbacks when automation is unavailable)*.
 - Deploy cleanly into both open Git repos (`link`) and closed or air-gapped workspaces (`copy`) without polluting project `.gitignore` files.
 
 **Not meant to do:**
-- Contain language, framework, tooling, or domain-specific rules *(those belong in each project's `AGENTS.md` or local skills)*.
-- Accumulate narrow scenario patches or tool jargon—when a real gap surfaces, generalize it into a universal principle instead of adding a one-off exception.
+- Contain programming-language, framework, tooling, or domain-specific rules *(those belong in each project's `AGENTS.md` or local skills)*.
+- Accumulate narrow scenario patches or tool jargon. When a real gap surfaces, generalize it into a universal principle instead of adding a one-off exception.
 - Couple to any specific IDE, model, or agent harness *(rules must work across flagship models, smaller subagents, and any tool that reads Markdown)*.
 - Define product requirements, architecture choices, or business logic *(governs how engineering work is done, not what to build)*.
 - Be modified on the fly inside target projects *(deployed `.agent-charter/` folders stay read-only to prevent drift; changes belong in this source repo, maintained by the repo owner, or in a separate fork for custom variants)*.
@@ -33,7 +34,7 @@ Follow these boundaries whenever maintaining or modifying this core.
 agent-charter/
 ├── core/
 │   ├── CORE.md          # Always-loaded principles
-│   └── gates/           # On-demand gates (plan, debug, ux, review, verify)
+│   └── gates/           # On-demand gates (plan, debug, ux, review, verify, writing)
 └── adapters/
     ├── AGENTS.md.tpl    # Starter project AGENTS.md
     ├── sync.ps1         # Windows deployer
@@ -105,3 +106,9 @@ Update `.agent-charter/` in this project from https://github.com/seanzx9/agent-c
 - **Manual Copy:** Replace `<your-project>/.agent-charter/` with the latest `agent-charter/core/` folder.
 
 </details>
+
+---
+
+## Credits
+
+The writing gate adapts patterns from [no-ai-slop](https://github.com/petergyang/no-ai-slop) by Peter Yang (MIT).

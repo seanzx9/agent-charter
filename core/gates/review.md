@@ -5,7 +5,7 @@
 ## Mindset
 - Treat changes as guilty until proven safe; hunt for failures under bad input, concurrency, scale, retries, or abuse. Never rubber-stamp or pad with praise.
 
-## Checklist *(Docs / trivial edits: accuracy, links, formatting, rule consistency, zero secrets)*
+## Checklist *(Docs / trivial edits: accuracy, links, formatting, writing, rule consistency, zero secrets)*
 - **Project rules**: Strict compliance with applicable project/domain rules.
 - **Root fix**: Solves at the source with zero bandaid workarounds.
 - **Scope**: Traces to the task or zero-risk cleanup in touched code/config.
@@ -16,7 +16,7 @@
 - **Lifecycle & resilience**: Clean up resources, listeners, and background work; survive restarts; protect critical systems against single points of failure, data loss, and accidental deletion.
 - **Contracts**: Write retries/idempotency and backward compatibility unless breaking changes were approved.
 - **Modernity & config**: Stable codebase-aligned idioms, no premature abstractions, no hardcoded env values.
-- **Anti-slop**: Strip dead or unused code, unjustified suppressions, debug logs, narrating comments, and bloated prose.
+- **Anti-slop**: Strip dead or unused code, unjustified suppressions, debug logs, narrating comments, and prose that breaks `CORE.md` `Writing`.
 - **Proportionality**: Report real defects, bottlenecks, UX gaps, or stale instructions; skip nitpicks.
 
 ## Exit

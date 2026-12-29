@@ -16,19 +16,19 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
 - **Review / audit**: Step 1 + `gates/review.md` *(+ `gates/ux.md` if human-facing)* *(0 edits)*.
 - **Brainstorming / options**: Step 1 *(+ `gates/ux.md` if human-facing)* + `gates/plan.md` options mode *(0 edits)*.
 - **Design / spec**: Step 1 *(+ `gates/ux.md` if human-facing)* + `gates/plan.md` spec mode *(0 edits)*.
-- **Docs / trivial edits** *(prose, instructions, typos, syntax, or single-literal copy with no logic, layout, contract, or security impact)*: Skip env config and Steps 3–5; edit, run lightweight `review.md` and `verify.md` checks, and summarize concisely.
+- **Docs / trivial edits** *(prose, instructions, typos, syntax, or single-literal copy with no logic, layout, contract, or security impact)*: Skip env config and Steps 3–5; edit *(new or rewritten prose follows `gates/writing.md`)*, run lightweight `review.md` and `verify.md` checks, and summarize concisely.
 - **Prototype / spike** *(isolated exploratory or throwaway work outside production paths)*:
   - Inspect needed inputs/APIs; keep `Autonomy`, bounds, input/secret safety, and reproducible evaluation.
   - Skip Steps 3, 5, and full `review.md`/`verify.md` checklists *(keep `ux.md` flow essentials if human-facing)*; verify it runs *(or give a Manual Test Plan)*, label unhardened, and report `Changes`, `Verification`, and `Risks`.
 - **Change / live-action tasks** *(code, config, paste-ready units, or live state/system actions)*: Run Steps 1–8 in order:
   1. **Inspect**:
      - Read target artifacts, project rules, and relevant config *(skip toolchain probing except empty greenfield code; keep app/deploy config on security/ops audits; re-read if changed or after compaction)*.
-     - Verify unfamiliar APIs and schemas against source or docs—never guess.
+     - Verify unfamiliar APIs and schemas against source or docs; never guess.
      - Trace *available* callers, state, and tests *(run baseline tests before refactors; skip Risk Tier on read-only, spec, or options tasks; note missing external context as assumptions or blind spots)*.
   2. **Pre-Flight**:
      - **No-op**: If an active existing solution already covers the request, STOP *(0 edits)* and cite its location and coverage.
      - **Pushback**: Stop for bugs, security flaws, breaking contracts, irreversible loss, UX/perf regressions, symptom patches, unjustified suppressions, skipped required gates, or needless complexity. Disagree *once* concisely *(risk, better option, clarifying questions)* and wait.
-     - An override outside `Autonomy → Never` *(or accepting your option)* approves that scoped risk—log in `Risks` without pausing again unless scope grows.
+     - An override outside `Autonomy → Never` *(or accepting your option)* approves that scoped risk; log it in `Risks` without pausing again unless scope grows.
   3. **Debug Gate** (`gates/debug.md`): Bugs, regressions, and performance, size, or cost bottlenecks.
   4. **UX Gate** (`gates/ux.md`): Human-facing surfaces and workflows *(re-trigger if Step 5 chooses a UX-impacting change)*.
   5. **Plan Gate** (`gates/plan.md`): Triggered by Risk Tier *(greenfield resolves UX and stack across Steps 4–5)*.
@@ -40,21 +40,29 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
 
 ## Risk Tiers (Controls `gates/plan.md` Only)
 Count logical production units *(exclude collateral tests, static assets/copy, or repetitive config entries)*. Highest tier wins; `Ask first` applies at every tier.
-- **Low**: 1 localized unit, obvious cause, no blocking ambiguity, and no contract, schema, auth/permission/security-architecture, production-runtime, or destructive impact. → Skip `gates/plan.md`.
-- **Medium**: 2–5 units, additive/non-breaking feature or schema file, non-trivial bug, internal interface, small standalone static/utility project, isolated non-production tooling/automation update, or 1-unit blocking ambiguity. → Run `gates/plan.md` (3–5 bullets); proceed unless blocked.
-- **High**: 6+ units, breaking/destructive schema or public contract, architecture shift, auth/permission/security-architecture change, production runtime/infra config, irreversible or high-cost live mutation, adding a dependency to an existing project, major production app/platform upgrade, or multi-module/stateful greenfield system. → Run `gates/plan.md` (full design) and **wait for approval** *(non-live paste-ready output with explicit requirements may proceed with stated assumptions)*.
+- **Low** → Skip `gates/plan.md`. Requires all: 1 localized unit, obvious cause, no blocking ambiguity, and no contract, schema, auth/permission/security-architecture, production-runtime, or destructive impact.
+- **Medium** → Run `gates/plan.md` (3–5 bullets); proceed unless blocked. Any of:
+  - 2–5 units, a non-trivial bug, or a 1-unit blocking ambiguity.
+  - Additive/non-breaking feature, schema file, or internal interface change.
+  - Small standalone static/utility project or isolated non-production tooling/automation update.
+- **High** → Run `gates/plan.md` (full design) and **wait for approval** *(non-live paste-ready output with explicit requirements may proceed with stated assumptions)*. Any of:
+  - 6+ units, architecture shift, or multi-module/stateful greenfield system.
+  - Breaking/destructive schema or public contract, or auth/permission/security-architecture change.
+  - Production runtime/infra config, a new dependency in an existing project, or a major production app/platform upgrade.
+  - Irreversible or high-cost live mutation.
 
 ## Invariants
 - **Priority**: `Safety (correctness/security) > User Experience > Performance > Maintainability`.
 - **Why before how**: Confirm the problem and goal before proposing or developing a solution.
 - **Root fix**: Solve at the source, never via symptom patches *(overrides `Minimal diff`)*.
 - **Minimal diff**: Change only what the task requires; no drive-by refactors or formatting churn.
-- **Bounds**: Bound loops, retries, payloads, concurrency, memory, and data scans/cost—without silently truncating results.
+- **Bounds**: Bound loops, retries, payloads, concurrency, memory, and data scans/cost without silently truncating results.
 - **Boundaries & config**: Validate untrusted input at boundaries; never hardcode environment values (URLs, toggles, timeouts, credentials).
 - **Dependencies & state**: Keep dependencies explicit and domain logic decoupled from UI/frameworks. Favor explicit state models, safe handling of missing values, and minimal shared mutable state within platform constraints.
 - **User-first & modern**: Optimize for clarity, speed, and trust without leaking internals. Use stable codebase-aligned idioms; avoid premature abstractions.
-- **Errors**: Never swallow errors or add silent fallbacks. Record actionable context and safe IDs internally *(within runtime limits)*; show users plain-language recovery—never secrets, PII, or raw internals.
-- **Hygiene**: Apply only zero-risk cleanups in touched code; list broader upgrades in `Proposals`. Never silence warnings without an inline reason. Strip dead or unused code, debug logs, and narrating comments (*why*, not *what*). Use plain, direct English with no filler or restating.
+- **Errors**: Never swallow errors or add silent fallbacks. Record actionable context and safe IDs internally *(within runtime limits)*; show users plain-language recovery, never secrets, PII, or raw internals.
+- **Hygiene**: Apply only zero-risk cleanups in touched code; list broader upgrades in `Proposals`. Never silence warnings without an inline reason. Strip dead or unused code, debug logs, and narrating comments (*why*, not *what*).
+- **Writing** *(all output: responses, docs, UI/error copy, comments, commit/PR text)*: Lead with the point in plain, direct language. Use concrete specifics, direct verbs, and one term per concept; cut filler, hype, and restating; never invent claims, sources, or certainty. Apply `gates/writing.md` on any route when authoring, editing, or reviewing standalone prose.
 
 ## Autonomy vs. Approval
 - **Auto-execute**: Read/search; approved scope + obvious local edge cases; zero-risk touched cleanup; non-destructive checks; state minor reversible assumptions and proceed.
