@@ -35,14 +35,14 @@ Import https://github.com/seanzx9/s-protocol into this project by following the 
 
 **Agent instructions:**
 1. Reuse a local `s-protocol` folder if present; otherwise clone it to a temp directory (never inside the target project) and delete the temp clone after syncing.
-2. Run `adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(If scripts cannot run, copy `core/` into `.s-protocol/` and `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
+2. Run `adapters/sync.ps1 -TargetDir "<project-root>" -Mode copy -InitAgentsMd` on Windows or `adapters/sync.sh --target "<project-root>" --mode copy --init-agents-md` on macOS/Linux/WSL. *(This also adds `.s-protocol/` to `.git/info/exclude` so it won't be committed accidentally. If scripts cannot run, copy `core/` into `.s-protocol/`, add `.s-protocol/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.)*
 3. If `AGENTS.md` already exists, prepend this line at the top without removing existing rules:
    ```markdown
    Before taking any action, read and follow `.s-protocol/CORE.md` (if missing, STOP and tell the user).
    ```
    If `AGENTS.md` was newly created, fill in stack, build, test, and lint commands from the project's config files.
 4. If another tool-specific root instruction file (such as `CLAUDE.md` or `GEMINI.md`) already exists, prepend `Follow AGENTS.md in this repository root.` without overwriting existing content.
-5. Verify `.s-protocol/CORE.md` and `.s-protocol/gates/*.md` exist. Do not edit `.s-protocol/`, change `.gitignore`, or commit unless asked.
+5. Verify `.s-protocol/CORE.md` and `.s-protocol/gates/*.md` exist and `.s-protocol/` is excluded in Git. Do not edit `.s-protocol/`, change `.gitignore`, or commit unless asked.
 
 <details>
 <summary>Manual or script setup (without an AI agent)</summary>
@@ -57,9 +57,9 @@ Import https://github.com/seanzx9/s-protocol into this project by following the 
    # macOS / Linux / WSL (Bash)
    ./adapters/sync.sh --target "/path/to/your-project" --mode copy --init-agents-md
    ```
-   - **Live Link (open local repos only):** Replace `copy` with `link`, and add `.s-protocol/` to your global Git ignore file (`git config --global --get core.excludesfile`). *(Switch to `copy` if a sandbox or container blocks `.s-protocol/`.)*
-   - **Manual Copy (no scripts):** Copy `s-protocol/core/` into `<your-project>/.s-protocol/`, and `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.
-   - **Git:** Commit `.s-protocol/` to share rules with teammates/containers, or ignore it to keep it local.
+   - **Live Link (open local repos only):** Replace `copy` with `link`. *(Switch to `copy` if a sandbox or container blocks `.s-protocol/`.)*
+   - **Manual Copy (no scripts):** Copy `s-protocol/core/` into `<your-project>/.s-protocol/`, add `.s-protocol/` to `.git/info/exclude`, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.
+   - **Git:** Both scripts automatically add `.s-protocol/` to `.git/info/exclude` (local-only, zero `.gitignore` diff) so it is never accidentally committed. Pass `-Track` / `--track` with copy mode only if you intentionally want to commit `.s-protocol/`.
 3. **Wire up `AGENTS.md`:** If you already had an `AGENTS.md`, paste the bootstrap line from Step 3 above at the top. If newly created, fill in your stack and commands. If your tool reads another root file (such as `CLAUDE.md` or `GEMINI.md`), create a 1-line file containing `Follow AGENTS.md in this repository root.`
 
 </details>

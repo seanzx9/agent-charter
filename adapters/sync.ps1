@@ -5,11 +5,16 @@ param(
     [ValidateSet("link", "copy")]
     [string]$Mode = "copy",
 
-    [switch]$InitAgentsMd
+    [switch]$InitAgentsMd,
+    [switch]$Track
 )
 
 $ErrorActionPreference = "Stop"
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+if ($Track -and $Mode -eq "link") {
+    throw "Cannot use -Track with -Mode link (links point to a local path outside the repo)."
+}
 
 $CoreRepoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $CoreDistDir = [IO.Path]::GetFullPath((Join-Path $CoreRepoRoot "core"))
@@ -94,7 +99,47 @@ if ($Mode -eq "link") {
     Write-Host "Copied core + gates to $DestCore (read-only)"
 }
 
-# 3. Optionally scaffold root AGENTS.md (never overwrites existing)
+# 3. Exclude .s-protocol/ in local .git/info/exclude unless -Track is set
+if (-not $Track) {
+    $ExcludePath = $null
+    $GitCmd = Get-Command git -ErrorAction SilentlyContinue
+    if ($null -ne $GitCmd) {
+        $prevEap = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        $rawExclude = (& git -C $ResolvedTarget rev-parse --git-path info/exclude 2>$null)
+        $exitCode = $LASTEXITCODE
+        $ErrorActionPreference = $prevEap
+        if ($exitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($rawExclude)) {
+            $trimmed = $rawExclude.Trim()
+            if ([IO.Path]::IsPathRooted($trimmed)) {
+                $ExcludePath = [IO.Path]::GetFullPath($trimmed)
+            } else {
+                $ExcludePath = [IO.Path]::GetFullPath((Join-Path $ResolvedTarget $trimmed))
+            }
+        }
+    } elseif (Test-Path -LiteralPath (Join-Path $ResolvedTarget ".git") -PathType Container) {
+        $ExcludePath = Join-Path $ResolvedTarget ".git\info\exclude"
+    }
+
+    if ($null -ne $ExcludePath) {
+        $ExcludeDir = Split-Path -Parent $ExcludePath
+        if (-not (Test-Path -LiteralPath $ExcludeDir -PathType Container)) {
+            New-Item -ItemType Directory -Path $ExcludeDir -Force | Out-Null
+        }
+        $existingText = ""
+        if (Test-Path -LiteralPath $ExcludePath -PathType Leaf) {
+            $existingText = [IO.File]::ReadAllText($ExcludePath, $Utf8NoBom)
+        }
+        $lines = @($existingText -split "`r?`n" | ForEach-Object { $_.Trim() })
+        if ($lines -notcontains ".s-protocol/" -and $lines -notcontains "/.s-protocol/") {
+            $prefix = if ($existingText.Length -gt 0 -and -not $existingText.EndsWith("`n")) { "`n" } else { "" }
+            [IO.File]::WriteAllText($ExcludePath, $existingText + $prefix + ".s-protocol/`n", $Utf8NoBom)
+            Write-Host "Added .s-protocol/ to $ExcludePath"
+        }
+    }
+}
+
+# 4. Optionally scaffold root AGENTS.md (never overwrites existing)
 if ($InitAgentsMd) {
     $DestAgents = Join-Path $ResolvedTarget "AGENTS.md"
     if (-not (Test-Path -LiteralPath $DestAgents)) {
