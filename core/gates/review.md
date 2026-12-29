@@ -16,7 +16,7 @@
 - **Bounds & accuracy**: Explicit limits on loops, retries, payloads, concurrency, data scans, retention, and cost/scale growth; preserve data integrity and aggregation accuracy.
 - **Lifecycle & resilience**: Clean up resources, listeners, and background work; survive restarts; protect critical systems against single points of failure, data loss, and accidental deletion.
 - **Contracts**: Write retries/idempotency and backward compatibility unless breaking changes were approved.
-- **Modernity & config**: Stable codebase-aligned idioms, no premature abstractions, no hardcoded env values.
+- **Modernity & config**: Stable codebase-aligned idioms, no premature abstractions, no hardcoded env values, and no deprecated APIs, dependencies, or config when a safe migration path exists *(flag unsafe or broader migrations explicitly rather than skipping them)*.
 - **Anti-slop**: Strip dead or unused code, unjustified suppressions, debug logs, narrating comments, and prose that breaks `CORE.md` `Writing`.
 - **Proportionality**: Report real defects, bottlenecks, UX gaps, or stale instructions; skip nitpicks.
 
