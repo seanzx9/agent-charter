@@ -1,9 +1,6 @@
 # Project Agent Instructions
 
-## Core Foundation
-- **Mandatory first step**: Read `.s-protocol/CORE.md` from disk before taking any action. If `.s-protocol/CORE.md` is missing, STOP and tell the user.
-- **Strictly read-only**: Never modify any file under `.s-protocol/`.
-- **Precedence**: `User Prompt > This File / Domain Rules > .s-protocol/CORE.md`.
+Before taking any action, read and follow `.s-protocol/CORE.md` (if missing, STOP and tell the user).
 
 ## Environment & Commands
 - **Target runtime/stack**: <!-- e.g., Python 3.12, Node 22 / TypeScript, Kotlin 2.x / JVM 17 -->
