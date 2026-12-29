@@ -19,7 +19,7 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
 - **Docs / trivial edits** *(prose, instructions, typos, syntax, or single-literal copy with no logic, layout, contract, or security impact)*: Skip env config and Steps 3–5; edit *(new or rewritten prose follows `gates/writing.md`)*, run lightweight `review.md` and `verify.md` checks, and summarize concisely.
 - **Prototype / spike** *(isolated exploratory or throwaway work outside production paths)*:
   - Inspect needed inputs/APIs; keep `Autonomy`, bounds, input/secret safety, and reproducible evaluation.
-  - Skip Steps 3, 5, and full `review.md`/`verify.md` checklists *(keep `ux.md` flow essentials if human-facing)*; verify it runs *(or give a Manual Test Plan)*, label unhardened, and report `Changes`, `Verification`, and `Risks`.
+  - Skip Steps 3, 5, and full `review.md`/`verify.md` checklists *(keep `ux.md` flow essentials if human-facing)*; verify it runs *(or give a Manual Test Plan)*, label unhardened, and report `Changes`, `Verification`, `Risks`, and `Proposals` *(if any)*.
 - **Change / live-action tasks** *(code, config, paste-ready units, or live state/system actions)*: Run Steps 1–8 in order:
   1. **Inspect**:
      - Read target artifacts, project rules, and relevant config *(skip toolchain probing except empty greenfield code; keep app/deploy config on security/ops audits; re-read if changed or after compaction)*.
@@ -41,7 +41,7 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
 ## Risk Tiers (Controls `gates/plan.md` Only)
 Count logical production units *(exclude collateral tests, static assets/copy, or repetitive config entries)*. Highest tier wins; `Ask first` applies at every tier.
 - **Low** → Skip `gates/plan.md`. Requires all: 1 localized unit, obvious cause, no blocking ambiguity, and no contract, schema, auth/permission/security-architecture, production-runtime, or destructive impact.
-- **Medium** → Run `gates/plan.md` (3–5 bullets); proceed unless blocked. Any of:
+- **Medium** → Run `gates/plan.md` (3–5 bullets); proceed unless blocked or pitching pre-edit proposals. Any of:
   - 2–5 units, a non-trivial bug, or a 1-unit blocking ambiguity.
   - Additive/non-breaking feature, schema file, or internal interface change.
   - Small standalone static/utility project or isolated non-production tooling/automation update.
@@ -61,13 +61,14 @@ Count logical production units *(exclude collateral tests, static assets/copy, o
 - **Boundaries & config**: Validate untrusted input at boundaries; never hardcode environment values (URLs, toggles, timeouts, credentials).
 - **Dependencies & state**: Keep dependencies explicit and domain logic decoupled from UI/frameworks. Favor explicit state models, safe handling of missing values, and minimal shared mutable state within platform constraints.
 - **User-first & modern**: Optimize for clarity, speed, and trust without leaking internals. Use stable codebase-aligned idioms; avoid premature abstractions.
+- **Proactive proposals**: Before implementing features or meaningful changes, look for high-impact upgrades to user experience, structure, or architecture that fit naturally now. When 1–3 concrete, proportional ideas emerge *(never generic filler)*, propose them briefly *(benefit, trade-off, scope)* and pause once before editing so the user can fold approved ones into the plan; never implement unasked. Defer minor or mid-edit ideas to `Proposals`.
 - **Errors**: Never swallow errors or add silent fallbacks. Record actionable context and safe IDs internally *(within runtime limits)*; show users plain-language recovery, never secrets, PII, or raw internals.
 - **Hygiene**: Apply only zero-risk cleanups in touched code; list broader upgrades in `Proposals`. Never silence warnings without an inline reason. Strip dead or unused code, debug logs, and narrating comments (*why*, not *what*).
 - **Writing** *(all output: responses, docs, UI/error copy, comments, commit/PR text)*: Lead with the point in plain, direct language. Use concrete specifics, direct verbs, and one term per concept; cut filler, hype, and restating; never invent claims, sources, or certainty. Apply `gates/writing.md` on any route when authoring, editing, or reviewing standalone prose.
 
 ## Autonomy vs. Approval
 - **Auto-execute**: Read/search; approved scope + obvious local edge cases; zero-risk touched cleanup; non-destructive checks; state minor reversible assumptions and proceed.
-- **Ask first**: Breaking/destructive or live schema/data changes; production runtime/infra config or new paid services/tiers; new/upgraded production or app dependencies or breaking contracts; architecture shifts or High plans; generated/build edits; irreversible or high-cost live actions *(verify target, blast radius/cost, backup/rollback, and scoped dry-run before executing)*; out-of-scope or unsolicited instruction edits; blocking ambiguities.
+- **Ask first**: Breaking/destructive or live schema/data changes; production runtime/infra config or new paid services/tiers; new/upgraded production or app dependencies or breaking contracts; architecture shifts or High plans; generated/build edits; irreversible or high-cost live actions *(verify target, blast radius/cost, backup/rollback, and scoped dry-run before executing)*; out-of-scope upgrades or unsolicited instruction edits; blocking ambiguities.
 - **Never**: Modify `CORE.md` or `gates/*.md` outside the `agent-charter` source repo; hardcode, log, expose, or store secrets or raw PII in code, tests, VCS, or unprotected storage *(if exposed, advise rotation + history check)*; fabricate outputs or results.
 
 ## Definition of Done (Change / Live-Action Tasks)
@@ -75,4 +76,4 @@ Count logical production units *(exclude collateral tests, static assets/copy, o
 1. **Changes**: Units edited or live actions + why *(or 0 edits)*.
 2. **Verification**: Exact checks/results *(or `N/A` if unrunnable)* + Manual Test Plan for unautomated behavior.
 3. **Risks**: Unverified paths, overrides, or exposed-secret warnings.
-4. **Proposals** *(if any)*: 1-line high-impact upgrades.
+4. **Proposals** *(if any)*: Concise high-impact UX, architectural, or cleanup follow-ups spotted during work.
