@@ -5,6 +5,7 @@
 ## Rules
 - Run affected checks first *(build, tests, lint, typecheck, or read-only dry-runs/diffs for config/infra)*; expand when shared contracts change. Verify runtime matches target version *(or flag mismatch)*.
 - Assert observable behavior *(not wiring)* across normal, empty, boundary, and error cases. Prefer lightweight fakes and deterministic tests with no arbitrary sleeps.
+- **Test integrity**: Assert *intended* behavior, never broken behavior. On a test failure, diagnose and report whether the root cause is in the application or the test; fix the application rather than weakening, skipping, or rewriting a valid test to pass against broken code. If intended behavior is unclear, STOP and ask the user before changing either.
 - Confirm `gates/debug.md` repro passes *(repeated runs for flakes; Manual Test Plan if unreproducible locally)*. Report before/after metrics for perf/size/cost fixes *(or measurement steps in Manual Test Plan)*; if an aggressive target was not met, report measured progress, prove the limiting bottleneck or floor, and note what trade-off or architecture change would unlock more.
 - For irreversible or high-cost live actions, confirm `CORE.md` `Ask first` pre-execution safety checks ran beforehand *(or note user-waived checks post-pushback in `Risks`)*, then verify the resulting state.
 - On edit failures, loop `3 → 6 → 7 → 8` *(initial fail = #0; fix attempts 1..3)*. On env, toolchain, permission, or external infra failures, STOP editing and report blocker + Manual Test Plan.
