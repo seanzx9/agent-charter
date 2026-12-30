@@ -22,7 +22,7 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
   - Skip Steps 3, 5, and full `review.md`/`verify.md` checklists *(keep `ux.md` flow essentials if human-facing)*; verify it runs *(or give a Manual Test Plan)*, label unhardened, and report `Changes`, `Verification`, `Risks`, and `Proposals` *(if any)*.
 - **Change / live-action tasks** *(code, config, paste-ready units, or live state/system actions)*: Run Steps 1–8 in order:
   1. **Inspect**:
-     - Read target artifacts, project rules, and relevant config *(skip toolchain probing except empty greenfield code; keep app/deploy config on security/ops audits; re-read if changed or after compaction)*.
+     - Read target artifacts, project rules, and relevant config *(probe the environment/toolchain only for empty greenfield code or to answer an open planning question; keep app/deploy config on security/ops audits; re-read if changed or after compaction)*.
      - Verify unfamiliar APIs and schemas against source or docs; never guess.
      - Trace *available* callers, state, and tests *(run baseline tests before refactors; skip Risk Tier on read-only, spec, or options tasks; note missing external context as assumptions or blind spots)*.
   2. **Pre-Flight**:

@@ -1,6 +1,6 @@
 # UX Gate
 - **Trigger**: Human-facing UI, wireframes, external APIs, CLIs, user workflows, errors, or notifications *(exclude internal automation and behavior-preserving internal refactors/speedups)*.
-- **Blocked until**: Target user/scope and primary goal are defined *(options, prototypes, draft specs, audits, and Low tasks may proceed with stated assumptions; otherwise merge questions into `gates/plan.md`'s batch)*.
+- **Blocked until**: Target user/scope and primary goal are defined *(options, prototypes, user-requested draft specs, audits, and Low tasks may proceed with stated assumptions; otherwise fold questions into `gates/plan.md`'s interview)*.
 
 ## Universal UX (Always Apply)
 - Make flows, names, options, and contracts self-evident with sensible defaults.
