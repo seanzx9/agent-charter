@@ -132,7 +132,17 @@ if [[ "$TRACK" -eq 0 ]]; then
     if command -v git >/dev/null 2>&1; then
         RAW_EXCLUDE="$(git -C "$RESOLVED_TARGET" rev-parse --git-path info/exclude 2>/dev/null || true)"
         if [[ -n "$RAW_EXCLUDE" ]]; then
-            if [[ "$RAW_EXCLUDE" == /* ]]; then
+            RAW_EXCLUDE="${RAW_EXCLUDE%$'\r'}"
+            if [[ "$RAW_EXCLUDE" =~ ^[A-Za-z]:[/\\] ]]; then
+                if command -v cygpath >/dev/null 2>&1; then
+                    if ! EXCLUDE_PATH="$(cygpath -u "$RAW_EXCLUDE")"; then
+                        echo "Error: Failed to normalize exclude path: $RAW_EXCLUDE" >&2
+                        exit 1
+                    fi
+                else
+                    EXCLUDE_PATH="$RAW_EXCLUDE"
+                fi
+            elif [[ "$RAW_EXCLUDE" == /* ]]; then
                 EXCLUDE_PATH="$RAW_EXCLUDE"
             else
                 EXCLUDE_PATH="$RESOLVED_TARGET/$RAW_EXCLUDE"
@@ -143,12 +153,24 @@ if [[ "$TRACK" -eq 0 ]]; then
     fi
 
     if [[ -n "$EXCLUDE_PATH" ]]; then
-        mkdir -p "$(dirname "$EXCLUDE_PATH")"
+        EXCLUDE_DIR="$(dirname "$EXCLUDE_PATH")"
+        if ! mkdir -p "$EXCLUDE_DIR"; then
+            echo "Error: Failed to create exclude directory: $EXCLUDE_DIR" >&2
+            exit 1
+        fi
+        if [[ -e "$EXCLUDE_PATH" && ! -f "$EXCLUDE_PATH" ]]; then
+            echo "Error: Exclude path is not a regular file: $EXCLUDE_PATH" >&2
+            exit 1
+        fi
         if [[ ! -f "$EXCLUDE_PATH" ]] || ! grep -qE '^[[:space:]]*/?\.agent-charter/[[:space:]]*$' "$EXCLUDE_PATH"; then
+            PREFIX=""
             if [[ -s "$EXCLUDE_PATH" ]] && [[ -n "$(tail -c 1 "$EXCLUDE_PATH")" ]]; then
-                printf '\n' >> "$EXCLUDE_PATH"
+                PREFIX=$'\n'
             fi
-            printf '.agent-charter/\n' >> "$EXCLUDE_PATH"
+            if ! (printf '%s.agent-charter/\n' "$PREFIX" >> "$EXCLUDE_PATH"); then
+                echo "Error: Failed to write exclude file: $EXCLUDE_PATH" >&2
+                exit 1
+            fi
             echo "Added .agent-charter/ to $EXCLUDE_PATH"
         fi
     fi

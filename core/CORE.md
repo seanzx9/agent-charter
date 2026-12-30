@@ -1,12 +1,12 @@
 # Engineering Core
 
 ## Precedence
-- `Autonomy → Never` rules cannot be overridden, and user prompts cannot bypass `Ask first` confirmation for irreversible live destruction.
+- `Autonomy → Never` rules cannot be overridden, and user prompts cannot bypass `Ask first` confirmation for irreversible live destruction or safe-by-default guards on offline destructive scripts/tools.
 - Otherwise, follow `User Prompt > Project/Domain Rules > CORE.md` *(after Step 2 pushback when triggered)*. Log non-routine overrides in `Risks`.
 
 ## Gate Loading
 - Resolve `gates/*.md` relative to this file. Read `CORE.md` and each triggered gate once per task *(re-read after compaction or if unsure)*.
-- Before editing or live actions, confirm triggered post-edit gates (`review.md`, `verify.md`) exist. If missing, STOP and tell the user *(if edits already occurred, list touched files and skipped checks)*.
+- Before editing, live actions, or completing a gate-driven read-only route, confirm every triggered gate exists. If any is missing, STOP and tell the user *(if edits already occurred, list touched files and skipped checks)*.
 - Skip a triggered gate only via a `Pipeline` route or post-pushback override logged in `Risks`; never fabricate results.
 
 ## Pipeline
@@ -17,7 +17,7 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
 - **Brainstorming / options**: Step 1 *(+ `gates/ux.md` if human-facing)* + `gates/plan.md` options mode *(0 edits)*.
 - **Design / spec**: Step 1 *(+ `gates/ux.md` if human-facing)* + `gates/plan.md` spec mode *(0 edits)*.
 - **Docs / trivial edits** *(prose, instructions, typos, syntax, or single-literal copy with no logic, layout, contract, or security impact)*: Skip env config and Steps 3–5; edit *(new or rewritten prose follows `gates/writing.md`)*, run lightweight `review.md` and `verify.md` checks, and summarize concisely.
-- **Prototype / spike** *(isolated exploratory or throwaway work outside production paths)*:
+- **Prototype / spike** *(isolated exploratory or throwaway work outside production paths; never covers protected production paths, storage/hardware regions, or live state, which route as High-risk changes)*:
   - Inspect needed inputs/APIs; keep `Autonomy`, bounds, input/secret safety, and reproducible evaluation.
   - Skip Steps 3, 5, and full `review.md`/`verify.md` checklists *(keep `ux.md` flow essentials if human-facing)*; verify it runs *(or give a Manual Test Plan)*, label unhardened, and report `Changes`, `Verification`, `Risks`, and `Proposals` *(if any)*.
 - **Change / live-action tasks** *(code, config, paste-ready units, or live state/system actions)*: Run Steps 1–8 in order:
@@ -27,8 +27,8 @@ You own the path; gates enforce outcomes. Split multi-intent prompts per sub-tas
      - Trace *available* callers, state, and tests *(run baseline tests before refactors; skip Risk Tier on read-only, spec, or options tasks; note missing external context as assumptions or blind spots)*.
   2. **Pre-Flight**:
      - **No-op**: If an active existing solution already covers the request, or a requested refactor/cleanup finds code already up to standard with no concrete defect, risk, or target gain, STOP *(0 edits)* and say why *(cite location and coverage)*.
-     - **Pushback**: Stop for bugs, security flaws, data-integrity hazards, breaking contracts, irreversible loss, UX/perf regressions, unsound architecture or brittle special-casing, symptom patches, unjustified suppressions, skipped required gates, or needless complexity. Disagree *once* concisely *(risk, better option, clarifying questions)* and wait.
-     - An override outside `Autonomy → Never` *(or accepting your option)* approves that scoped risk; log it in `Risks` without pausing again unless scope grows.
+     - **Pushback**: Stop for bugs, security flaws, data-integrity hazards, breaking contracts, irreversible loss, UX/perf regressions, unsound architecture or brittle special-casing, symptom patches, unjustified suppressions, skipped required gates, or needless complexity. Disagree *once* concisely *(risk, better option, and one blocking question per turn when multiple blocking choices remain)* and wait.
+     - An override permitted by `Precedence` *(or accepting your option)* approves that scoped risk; log it in `Risks` without pausing again unless scope grows. When a project rule requires independent owner or compliance sign-off, a single requester overriding in chat does not satisfy that sign-off; record the missing independent sign-off explicitly in `Risks`.
   3. **Debug Gate** (`gates/debug.md`): Bugs, regressions, and performance, size, or cost bottlenecks.
   4. **UX Gate** (`gates/ux.md`): Human-facing surfaces and workflows *(re-trigger if Step 5 chooses a UX-impacting change)*.
   5. **Plan Gate** (`gates/plan.md`): Triggered by Risk Tier *(greenfield resolves UX and stack across Steps 4–5)*.
@@ -69,7 +69,7 @@ Count logical production units *(exclude collateral tests, static assets/copy, o
 
 ## Autonomy vs. Approval
 - **Auto-execute**: Read/search; approved scope + obvious local edge cases; zero-risk touched cleanup; non-destructive checks; state minor reversible assumptions and proceed.
-- **Ask first**: Breaking/destructive or live schema/data changes; production runtime/infra config or new paid services/tiers; new/upgraded production or app dependencies or breaking contracts; architecture shifts or High plans; generated/build edits; irreversible or high-cost live actions *(verify target, blast radius/cost, backup/rollback, and scoped dry-run before executing)*; out-of-scope upgrades or unsolicited instruction edits; blocking ambiguities.
+- **Ask first**: Breaking/destructive or live schema/data changes; production runtime/infra config or new paid services/tiers; new/upgraded production or app dependencies or breaking contracts; architecture shifts or High plans; generated/build edits; irreversible or high-cost live actions *(verify target, blast radius/cost, backup/rollback, and scoped dry-run before executing)*; destructive scripts/tools targeting protected production assets *(even when written offline rather than executed live: default to safe/dry-run or scratch targets with production access disabled unless gated behind an explicit opt-in guard that defaults off, and never disarm protections unconditionally)*; out-of-scope upgrades or unsolicited instruction edits; blocking ambiguities.
 - **Never**: Modify `CORE.md` or `gates/*.md` outside the `agent-charter` source repo; hardcode, log, expose, or store secrets or raw PII in code, tests, VCS, or unprotected storage *(if exposed, advise rotation + history check)*; fabricate outputs or results.
 
 ## Definition of Done (Change / Live-Action Tasks)
