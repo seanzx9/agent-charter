@@ -1,1 +1,6 @@
 *.sh text eol=lf
+maint export-ignore
+maint/** export-ignore
+scripts export-ignore
+scripts/** export-ignore
+AGENTS.md export-ignore
