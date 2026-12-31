@@ -17,6 +17,7 @@
 - **Lifecycle & resilience**: Clean up resources, listeners, and background work; survive restarts; protect critical systems against single points of failure, data loss, and accidental deletion.
 - **Contracts**: Write retries/idempotency and backward compatibility unless breaking changes were approved.
 - **Modernity & config**: Stable codebase-aligned idioms, no premature abstractions, no hardcoded env values, and no deprecated APIs, dependencies, or config when a safe migration path exists *(flag unsafe or broader migrations explicitly rather than skipping them)*.
+- **Tests**: Added or modified tests assert distinct, reachable behavior; cut duplicate branch coverage, impossible/type-prevented states, tautological or stub-echoing assertions, and implementation-mirroring wiring checks.
 - **Anti-slop**: Strip dead or unused code, unjustified suppressions, debug logs, narrating comments, and prose that breaks `CORE.md` `Writing`.
 - **Proportionality**: Report real defects, bottlenecks, UX gaps, or stale instructions; skip nitpicks.
 

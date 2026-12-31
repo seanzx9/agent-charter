@@ -10,7 +10,8 @@ A stack-agnostic set of engineering principles for AI agents.
 - **Proactive proposals:** Before implementing features or meaningful changes, agents surface 1–3 concrete, high-impact UX, performance, structural, or architectural upgrades for review before editing *(never implemented unasked; skipped when nothing high-impact applies)*.
 - **Push to proven limits:** On optimization, review, or stretch goals, agents sweep the full target scope within safety and approval bounds instead of stopping at the first small win, and prove the exact technical or scope ceiling when an aggressive target cannot be met safely.
 - **Plain writing:** All output *(responses, docs, UI copy, comments, commit text)* leads with the point and cuts filler, hype, and common AI writing patterns. Project style rules *(terminology, casing, tone)* override.
-- **Bounded verification:** Changes require passing applicable automated checks *(fixing broken code rather than weakening valid tests)* plus a Manual Test Plan for unautomated or non-local behavior. User-waived unrun checks are logged as `"Skipped by user request"` in `Risks` *(never used to excuse already-failed correctness or security tests)*. Failed edit checks retry with bounded loops *(pivot after 2 same-error failures; stop at 3 same-error failures, oscillation, 7 total fix-attempt loops, or an environment blocker)*.
+- **Bounded verification:** Changes require passing applicable automated checks *(fixing broken code rather than weakening valid tests)* plus a Manual Test Plan for unautomated or non-local behavior. New tests target distinct, reachable behaviors *(no duplicate branch coverage or impossible/tautological cases)*, and edit loops run the narrowest affected checks first. User-waived unrun checks are logged as `"Skipped by user request"` in `Risks` *(never used to excuse already-failed correctness or security tests)*. Failed edit checks retry with bounded loops *(pivot after 2 same-error failures; stop at 3 same-error failures, oscillation, 7 total fix-attempt loops, or an environment blocker)*.
+- **Subagent delegation:** Parent agents propagate `CORE.md` and applicable `gates/*.md` *(or inline governing constraints for sandboxed subagents)*, keep planning and `Ask first` approvals in the parent, and verify delegated diffs and check output directly before claiming done.
 
 ## Layering with Project Rules, Skills & Global Config
 
@@ -41,6 +42,10 @@ A stack-agnostic set of engineering principles for AI agents.
 - **Choose how to wire `agent-charter` globally:**
   - **Per-project deployment** *(recommended for teams, CI, and sandboxed agents)*: Deploy `.agent-charter/` into each repo via `sync.ps1` / `sync.sh` and reference it from each project's `AGENTS.md`. If your global config also references `.agent-charter/CORE.md`, only use an unconditional `STOP if missing` rule when every repo you open deploys `.agent-charter/`. Otherwise, make the global reference conditional *(read `.agent-charter/CORE.md` if present in the workspace, or fall back to a local checkout)* so unmanaged repos still run.
   - **Single local checkout** *(personal multi-repo fallback)*: Point your global config at `<path-to-agent-charter>/core/CORE.md`. Because `CORE.md` resolves `gates/*.md` relative to itself, any repo inherits the charter without per-repo files. Use per-project `copy` mode instead for teammates, CI, or sandboxed agents that block file reads outside the workspace.
+
+### Subagents, Worktrees & Context Compaction
+- **Isolated worktrees and clones:** Untracked `.agent-charter/` directories *(default `copy` or `link` mode excluded via `.git/info/exclude`)* are not copied into fresh Git worktrees or clones created for branches or subagents. Projects that rely on worktree-backed subagents should either track `.agent-charter/` (`-Track` / `--track` in `copy` mode), configure a single local checkout in global config, or re-run `sync.ps1` / `sync.sh` in worktree-creation hooks.
+- **Harness hooks and session hygiene:** Markdown rules stay harness-agnostic and cannot force re-injection if a runtime evicts instructions or spawns isolated subagents without reading `AGENTS.md`. Where your harness supports lifecycle hooks or subagent templates, wire a subagent-start hook to inject the `.agent-charter/CORE.md` bootstrap line and a post-compaction hook to reload or remind on `CORE.md`. For long multi-phase tasks, start a fresh session after an approved plan or spec rather than running past the context window.
 
 ## Scope & Guardrails
 
@@ -93,7 +98,7 @@ Import https://github.com/seanzx9/agent-charter into this project by following t
 3. **Wire `AGENTS.md`:**
    - If `AGENTS.md` already exists and does not yet reference `.agent-charter/CORE.md`, add this line at the top *(after any YAML frontmatter or top heading)* without removing or rewriting existing rules:
      ```markdown
-     Before taking any action, read and follow `.agent-charter/CORE.md` (if missing, STOP and tell the user).
+     Before taking any action, and again after context compaction or whenever its full text is no longer in context, read and follow `.agent-charter/CORE.md` (if missing, STOP and tell the user).
      ```
    - If `AGENTS.md` was newly created, fill in stack, build, test, and lint commands verified from the project's config files *(leave unverified entries as comments rather than guessing)*.
 4. **Wire tool-specific root files (if needed):** If another tool-specific root instruction file *(such as `CLAUDE.md` or `GEMINI.md`)* already exists and does not yet reference `AGENTS.md`, add `Follow AGENTS.md in this repository root.` at the top *(after any YAML frontmatter)* without removing existing content. If your active tool requires a specific root file instead of reading `AGENTS.md` directly and none exists, create a 1-line file with that line.
@@ -138,7 +143,7 @@ Update `.agent-charter/` in this project from https://github.com/seanzx9/agent-c
      - Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File "<charter-dir>/adapters/sync.ps1" -TargetDir "<project-root>" -Mode copy`
      - macOS / Linux / WSL / Git Bash: `bash "<charter-dir>/adapters/sync.sh" --target "<project-root>" --mode copy`
    - *Fallback if scripts cannot run:* Remove existing `.agent-charter/` *(clearing read-only attributes first so stale gates are not left behind)* and copy `<charter-dir>/core/` into `<project-root>/.agent-charter/`.
-4. **Verify and report:** Confirm `.agent-charter/CORE.md` and all `.agent-charter/gates/*.md` files exist and any temp clone is deleted. Leave `AGENTS.md` untouched *(if `AGENTS.md` is missing or does not reference `.agent-charter/CORE.md`, note it in your reply instead of editing unasked)*. Report the old vs. new commit *(if available)*, and do not commit unless asked.
+4. **Verify and report:** Confirm `.agent-charter/CORE.md` and all `.agent-charter/gates/*.md` files exist and any temp clone is deleted. Leave `AGENTS.md` untouched *(if `AGENTS.md` is missing, does not reference `.agent-charter/CORE.md`, or has an outdated bootstrap line missing the post-compaction re-read clause, note it in your reply instead of editing unasked)*. Report the old vs. new commit *(if available)*, and do not commit unless asked.
 
 <details>
 <summary>Manual or script update (without an AI agent)</summary>

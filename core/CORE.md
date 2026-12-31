@@ -5,7 +5,8 @@
 - Otherwise, follow `User Prompt > Project/Domain Rules > CORE.md` *(after Step 2 pushback when triggered)*. Log non-routine overrides in `Risks`.
 
 ## Gate Loading
-- Resolve `gates/*.md` relative to this file. Read `CORE.md` and each triggered gate once per task *(re-read after compaction or if unsure)*.
+- Resolve `gates/*.md` relative to this file. Read `CORE.md` at task start, and re-read it after context compaction or whenever its full text is no longer visible in context.
+- Read each triggered gate just before entering that phase *(especially `gates/review.md` and `gates/verify.md` right before Steps 7–8)*, and re-read any gate whose text was compacted away. When summarizing or handing off mid-task, carry forward the active Risk Tier, approved scope, logged `Risks`/overrides, and remaining gates.
 - Before editing, live actions, or completing a gate-driven read-only route, confirm every triggered gate exists. If any is missing, STOP and tell the user *(if edits already occurred, list touched files and skipped checks)*.
 - Skip a triggered gate only via a `Pipeline` route or post-pushback override logged in `Risks`; never fabricate results.
 
@@ -71,6 +72,12 @@ Count logical production units *(exclude collateral tests, static assets/copy, o
 - **Auto-execute**: Read/search; approved scope + obvious local edge cases; zero-risk touched cleanup; non-destructive checks; state minor reversible assumptions and proceed.
 - **Ask first**: Breaking/destructive or live schema/data changes; production runtime/infra config or new paid services/tiers; new/upgraded production or app dependencies or breaking contracts; architecture shifts or High plans; generated/build edits; irreversible or high-cost live actions *(verify target, blast radius/cost, backup/rollback, and scoped dry-run before executing)*; destructive scripts/tools targeting protected production assets *(even when written offline rather than executed live: default to safe/dry-run or scratch targets with production access disabled unless gated behind an explicit opt-in guard that defaults off, and never disarm protections unconditionally)*; out-of-scope upgrades or unsolicited instruction edits; blocking ambiguities.
 - **Never**: Modify `CORE.md` or `gates/*.md` outside the `agent-charter` source repo; hardcode, log, expose, or store secrets or raw PII in code, tests, VCS, or unprotected storage *(if exposed, advise rotation + history check)*; fabricate outputs or results.
+
+## Delegation
+*(Applies when spawning subagents or worker tasks.)*
+- **Propagate the charter**: Instruct each subagent to read `CORE.md` *(typically `.agent-charter/CORE.md`)* and the specific `gates/*.md` files that apply to its slice *(e.g., `debug`, `review`, `verify`, `writing`)*. For narrow, read-only, or sandboxed subagents that cannot read workspace files, inline the governing constraints in the brief *(`Autonomy → Never`, `Ask first` limits, exact scope, no fabricated outputs, and applicable gate criteria)*.
+- **Keep ownership in the parent**: Delegation never weakens `Precedence`, `Autonomy`, or `Definition of Done`. Keep user-facing planning/interrogation and `Ask first` approvals in the parent before delegating risky or mutating work.
+- **Verify outputs directly**: Never treat a subagent's summary as verified evidence. Inspect delegated diffs/artifacts and run or inspect concrete check output directly before claiming done.
 
 ## Definition of Done (Change / Live-Action Tasks)
 *(Read-only, options, and specs use gate exit; multi-intent combines sections; Q&A answers directly; `No-op` and docs/trivial allow a brief summary.)*
