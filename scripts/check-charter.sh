@@ -42,6 +42,15 @@ for marker in ".sync-meta" "info/exclude" "AGENTS.md.tpl"; do
     grep -qF "$marker" "$REPO_ROOT/adapters/sync.ps1" || fail "sync.ps1 missing marker: $marker"
 done
 
+# 6. Two-way isolation guardrails
+if [[ -f "$REPO_ROOT/AGENTS.md" ]] && grep -qF 'read and follow `.agent-charter/CORE.md`' "$REPO_ROOT/AGENTS.md"; then
+    fail "Repo-root AGENTS.md must not load .agent-charter/CORE.md as live law"
+fi
+grep -qF 'maint export-ignore' "$REPO_ROOT/.gitattributes" || fail ".gitattributes missing 'maint export-ignore'"
+if grep -qF 'maint/' "$REPO_ROOT/adapters/sync.sh" || grep -qF 'maint/' "$REPO_ROOT/adapters/sync.ps1"; then
+    fail "Deployer scripts must not reference maint/"
+fi
+
 if [[ "$FAIL" -ne 0 ]]; then
     exit 1
 fi

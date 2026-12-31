@@ -39,6 +39,7 @@ A stack-agnostic set of engineering principles for AI agents.
 ### Developer Global Agent Configurations
 - **Keep global rules project-overridable:** Put cross-project personal workflows *(such as Git/worktree cleanup or default stack idioms)* in your global config, and state explicitly that workspace or directory-level `AGENTS.md` overrides global rules.
 - **Do not copy `CORE.md` into global config:** Inline copies go stale and break relative `gates/*.md` resolution.
+- **Do not target the repo root or `maint/`:** Point project and global configs strictly at `.agent-charter/CORE.md` or `<path-to-agent-charter>/core/CORE.md`. Ignore `maint/` in downstream projects; it contains maintainer-only audit data, not project policy.
 - **Choose how to wire `agent-charter` globally:**
   - **Per-project deployment** *(recommended for teams, CI, and sandboxed agents)*: Deploy `.agent-charter/` into each repo via `sync.ps1` / `sync.sh` and reference it from each project's `AGENTS.md`. If your global config also references `.agent-charter/CORE.md`, only use an unconditional `STOP if missing` rule when every repo you open deploys `.agent-charter/`. Otherwise, make the global reference conditional *(read `.agent-charter/CORE.md` if present in the workspace, or fall back to a local checkout)* so unmanaged repos still run.
   - **Single local checkout** *(personal multi-repo fallback)*: Point your global config at `<path-to-agent-charter>/core/CORE.md`. Because `CORE.md` resolves `gates/*.md` relative to itself, any repo inherits the charter without per-repo files. Use per-project `copy` mode instead for teammates, CI, or sandboxed agents that block file reads outside the workspace.
@@ -72,10 +73,14 @@ agent-charter/
 ├── core/
 │   ├── CORE.md          # Always-loaded principles
 │   └── gates/           # On-demand gates (plan, debug, ux, review, verify, writing)
-└── adapters/
-    ├── AGENTS.md.tpl    # Starter project AGENTS.md
-    ├── sync.ps1         # Windows deployer
-    └── sync.sh          # macOS / Linux / WSL / Git Bash deployer
+├── adapters/
+│   ├── AGENTS.md.tpl    # Starter project AGENTS.md
+│   ├── sync.ps1         # Windows deployer
+│   └── sync.sh          # macOS / Linux / WSL / Git Bash deployer
+├── maint/
+│   └── AUDIT.md         # Maintainer-only data audit & self-edit protocol (export-ignored)
+└── scripts/
+    └── check-charter.sh # Repo self-check script (export-ignored)
 ```
 
 ---
