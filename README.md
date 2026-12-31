@@ -45,7 +45,7 @@ A stack-agnostic set of engineering principles for AI agents.
 
 ### Subagents, Worktrees & Context Compaction
 - **Isolated worktrees and clones:** Untracked `.agent-charter/` directories *(default `copy` or `link` mode excluded via `.git/info/exclude`)* are not copied into fresh Git worktrees or clones created for branches or subagents. Projects that rely on worktree-backed subagents should either track `.agent-charter/` (`-Track` / `--track` in `copy` mode), configure a single local checkout in global config, or re-run `sync.ps1` / `sync.sh` in worktree-creation hooks.
-- **Harness hooks and session hygiene:** Markdown rules stay harness-agnostic and cannot force re-injection if a runtime evicts instructions or spawns isolated subagents without reading `AGENTS.md`. Where your harness supports lifecycle hooks or subagent templates, wire a subagent-start hook to inject the `.agent-charter/CORE.md` bootstrap line and a post-compaction hook to reload or remind on `CORE.md`. For long multi-phase tasks, start a fresh session after an approved plan or spec rather than running past the context window.
+- **Harness hooks and session hygiene:** Markdown rules stay harness-agnostic and cannot force re-injection if a runtime evicts instructions or spawns isolated subagents without reading `AGENTS.md`. Where your harness supports lifecycle hooks or subagent templates, wire a subagent-start hook to inject the `.agent-charter/CORE.md` bootstrap line and a post-compaction hook to reload or remind on `CORE.md`. When hooks are unavailable, include the `.agent-charter/CORE.md` and applicable `gates/*.md` read instruction *(or inline governing constraints for sandboxed subagents)* directly in each subagent brief, and start a fresh session after an approved plan or spec rather than running past the context window.
 
 ## Scope & Guardrails
 
@@ -119,7 +119,7 @@ Import https://github.com/seanzx9/agent-charter into this project by following t
    ```
    - **Live Link (open local repos only):** Replace `copy` with `link`. *(Switch to `copy` if a sandbox or container blocks `.agent-charter/`.)*
    - **Manual Copy (no scripts):** Copy `agent-charter/core/` into `<your-project>/.agent-charter/`, add `.agent-charter/` to the path returned by `git rev-parse --git-path info/exclude` *(when in a Git repo)*, and copy `adapters/AGENTS.md.tpl` to `AGENTS.md` if missing.
-   - **Git:** Both scripts automatically add `.agent-charter/` to `.git/info/exclude` (local-only, zero `.gitignore` diff) so it is never accidentally committed *(in linked Git worktrees, Git resolves this to the repository's shared common `info/exclude`)*. Pass `-Track` / `--track` with copy mode only if you intentionally want to commit `.agent-charter/`.
+   - **Git:** Both scripts automatically add `.agent-charter/` to `.git/info/exclude` (local-only, zero `.gitignore` diff) so it is never accidentally committed *(in linked Git worktrees, Git resolves this to the repository's shared common `info/exclude`)*. Pass `-Track` / `--track` with copy mode only if you intentionally want to commit `.agent-charter/` *(if previously excluded, remove `.agent-charter/` from `info/exclude` manually)*.
 3. **Wire up `AGENTS.md`:** If you already had an `AGENTS.md`, paste the bootstrap line from Step 3 above at the top *(after any YAML frontmatter or top heading)*. If newly created, fill in your stack and commands. If your tool reads another root file *(such as `CLAUDE.md` or `GEMINI.md`)*, create a 1-line file containing `Follow AGENTS.md in this repository root.`
 
 </details>

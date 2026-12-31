@@ -4,6 +4,12 @@
 - `Autonomy → Never` rules cannot be overridden, and user prompts cannot bypass `Ask first` confirmation for irreversible live destruction or safe-by-default guards on offline destructive scripts/tools.
 - Otherwise, follow `User Prompt > Project/Domain Rules > CORE.md` *(after Step 2 pushback when triggered)*. Log non-routine overrides in `Risks`.
 
+| Category | Examples | Allowed? | Required Action |
+| :--- | :--- | :--- | :--- |
+| **Hard stop** | `Autonomy → Never`, `Ask first` irreversible live destruction, safe-by-default offline destructive guards, missing triggered gate | Never overridable | STOP and report; never fabricate outputs |
+| **Route exemption** | `Q&A`, `Docs / trivial edits`, `Prototype / spike`, `Low` risk skipping `plan.md` | Yes *(by route)* | Follow the route's reduced checklist |
+| **Logged override** | Post-pushback user override on non-hard-stop risk; user-waived unrun checks | Yes *(after pushback)* | Log in `Risks` *(note missing independent owner/compliance sign-off if required)* |
+
 ## Gate Loading
 - Resolve `gates/*.md` relative to this file. Read `CORE.md` at task start, and re-read it after context compaction or whenever its full text is no longer visible in context.
 - Read each triggered gate just before entering that phase *(especially `gates/review.md` and `gates/verify.md` right before Steps 7–8)*, and re-read any gate whose text was compacted away. When summarizing or handing off mid-task, carry forward the active Risk Tier, approved scope, logged `Risks`/overrides, and remaining gates.

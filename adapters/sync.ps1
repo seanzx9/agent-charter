@@ -69,7 +69,11 @@ if ($Mode -eq "link") {
     $DestGates = Join-Path $DestCore "gates"
     New-Item -ItemType Directory -Path $DestGates -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $CoreDistDir "CORE.md") -Destination $DestCore -Force
-    Get-ChildItem -LiteralPath (Join-Path $CoreDistDir "gates") -Filter "*.md" -File | ForEach-Object {
+    $GateFiles = @(Get-ChildItem -LiteralPath (Join-Path $CoreDistDir "gates") -Filter "*.md" -File)
+    if ($GateFiles.Count -eq 0) {
+        throw "No gate markdown files found in: $(Join-Path $CoreDistDir 'gates')"
+    }
+    $GateFiles | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination $DestGates -Force
     }
 
@@ -125,6 +129,9 @@ if (-not $Track) {
         $ExcludeDir = Split-Path -Parent $ExcludePath
         if (-not (Test-Path -LiteralPath $ExcludeDir -PathType Container)) {
             New-Item -ItemType Directory -Path $ExcludeDir -Force | Out-Null
+        }
+        if ((Test-Path -LiteralPath $ExcludePath) -and -not (Test-Path -LiteralPath $ExcludePath -PathType Leaf)) {
+            throw "Exclude path is not a regular file: $ExcludePath"
         }
         $existingText = ""
         if (Test-Path -LiteralPath $ExcludePath -PathType Leaf) {
